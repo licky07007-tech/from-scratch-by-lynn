@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From Scratch — Lynn’s Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="name" href="#menu" aria-label="Lynn, home">
+      <svg aria-hidden="true" width="28" height="28" viewBox="0 0 32 32">
+        <path stroke="currentColor" stroke-width="5" d="M16 0v32M0 16h32M5 5l22 22M5 27 27 5"/>
+      </svg>
+      Lynn
+    </a>
+    <nav aria-label="Main">
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about">
+      <h1>Hi, I’m <em>Lynn.</em></h1>
+      <p>I’m a graphic designer studying at Boston University. I work with books, visual identities and motion.</p>
+      <p>Since moving to the US, I’ve fallen in love with cooking for friends. My favorite part is watching them take the first bite. I get the same feeling when someone opens a book I’ve designed.</p>
+      <a href="#menu">Back to the menu</a>
+    </section>
+
+    <section id="menu">
+      <h1>From <em>Scratch</em></h1>
+      <p class="intro">A graphic design portfolio by Lynn</p>
+      <div class="index-heading">
+        <h2>On the menu</h2>
+        <span>04 projects</span>
+      </div>
+      <!-- 每个 details 是一个作品。summary 是菜单上的一行，p 是展开后的简介。 -->
+      <details>
+        <summary><span class="number">01</span> Look Again <span class="dots"></span><span class="type">Editorial Design</span></summary>
+        <p>A photo book about noticing the familiar. My dog, Tingting, appears throughout the book, connecting everyday moments across four chapters.</p>
+      </details>
+      <details>
+        <summary><span class="number">02</span> Music Fest <span class="dots"></span><span class="type">Visual Identity</span></summary>
+        <p>A festival identity that carries the same visual language from posters to wayfinding signs.</p>
+      </details>
+      <details>
+        <summary><span class="number">03</span> Planet Institute <span class="dots"></span><span class="type">Motion Design</span></summary>
+        <p>Animated diagrams, icons and chapter transitions for a video explaining how wastewater is filtered.</p>
+      </details>
+      <details>
+        <summary><span class="number">04</span> Parker White <span class="dots"></span><span class="type">Brand &amp; Motion</span></summary>
+        <p>Animated website icons, brand videos and motion posters for social media, created during my design internship.</p>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
