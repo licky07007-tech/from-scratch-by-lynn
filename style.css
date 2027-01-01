@@ -1,4 +1,23 @@
 @font-face {
+  font-family: "Compagnon";
+  src: url("fonts/Compagnon-Light.otf") format("opentype");
+  font-weight: 300;
+  ascent-override: 78%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Compagnon";
+  src: url("fonts/Compagnon-LightItalic.otf") format("opentype");
+  font-weight: 300;
+  ascent-override: 78%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
   font-family: Fraunces;
   src: url("fonts/Fraunces_400Regular.ttf");
   font-display: swap;
@@ -10,83 +29,304 @@
   font-display: swap;
 }
 :root {
-  --ink: #5027b9;
-  --paper: #fffaf0;
-  --display: Fraunces, Georgia, serif;
+  --ink: #472664;
+  --paper: #c7deff;
+  --serif-face: "Cochin";
+  --serif: var(--serif-face), Fraunces, Georgia, serif;
+  --typewriter: "Compagnon", "Courier New", monospace;
 }
 * { box-sizing: border-box; }
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 1rem/1.5 Arial, sans-serif;
+  font: 400 1rem/1.5 var(--serif);
 }
 a { color: inherit; text-underline-offset: .35em; }
-header, nav, .name, .index-heading, summary {
+h1 {
+  margin: 3.5cqh 0 4cqh;
+  text-align: center;
+  font: 400 clamp(3.25rem, min(19cqw, 18cqh), 10rem)/1 var(--serif);
+  letter-spacing: -.04em;
+}
+h1 em { letter-spacing: -.012em; }
+/* Both pages use the same header grid, even when the project list scrolls. */
+.menu-only, #menu, #about { display: none; }
+.sheet {
+  --fold: 36cqw;
+  --gutter: 3.25cqw;
+  --mast: clamp(52px, 10.2cqh, 108px);
+  --imprint: #fff7f4;
+  --ink: #fff8e9;
+  --paper: #a13e6b;
+  --navy: #19254c;
+  --rose: #ffdaeb;
+  color: var(--ink);
+}
+.sheet header, #menu.is-route {
+  display: grid;
+  grid-template-columns: var(--fold) minmax(0, 1fr);
+}
+.sheet header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  height: var(--mast);
+  background: var(--paper);
+}
+header a { text-decoration: none; }
+.imprint, .running-head, .name, nav { display: flex; align-items: center; }
+.imprint, .running-head {
+  margin-inline: var(--gutter);
+  border-bottom: 1px solid #dac1e070;
+}
+.imprint { justify-content: space-between; color: var(--imprint); }
+.running-head { justify-content: flex-end; }
+.sheet .name { position: relative; min-height: 44px; color: #fff; }
+.sheet .name img {
+  width: clamp(60px, min(7cqw, 11.8cqh), 116px);
+  height: auto;
+  opacity: 0;
+}
+.sheet .name::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  mask: url("assets/lynn-logo.png") center / contain no-repeat;
+}
+nav {
+  font: 400 clamp(1rem, min(1.8cqw, 3cqh), 1.75rem)/1.2 var(--serif);
+  gap: clamp(1.3rem, 2.5cqw, 3rem);
+}
+nav a { white-space: nowrap; padding: .55em 0; text-underline-offset: .24em; }
+nav a:hover, nav a[aria-current] { text-decoration: underline; }
+.sheet nav a:hover, #about h1, #about > a { color: var(--rose); }
+@container frame (max-width: 720px) or (max-height: 430px) or (max-aspect-ratio: 4/5) {
+  .sheet {
+    --mast: clamp(45px, 7.7cqh, 78px);
+    --gutter: 4.6cqw;
+  }
+  .sheet header {
+    position: static;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-inline: var(--gutter);
+  }
+  .imprint, .running-head { margin: 0; }
+  .imprint { justify-content: flex-start; gap: 2.8cqw; }
+  .sheet .name img { width: clamp(50px, 11cqw, 72px); }
+  nav { font-size: clamp(1rem, 3cqw, 1.32rem); }
+}
+@container frame (max-width: 310px) {
+  .imprint { gap: 5px; }
+  .sheet .name img { width: 42px; }
+  nav { font-size: .9rem; gap: .8rem; }
+}
+#about {
+  --wine: #570c2e;
+  width: min(88%, 34em);
+  margin: auto;
+  padding-bottom: 3cqh;
+  font: 400 clamp(1.08rem, min(1.8cqw, 3.35cqh), 2rem)/1.45 var(--serif);
+  scroll-margin-top: var(--mast);
+}
+/* Join the two header columns only on the single-page About layout. */
+.sheet:has(#about.is-route) .imprint { margin-inline-end: 0; }
+.sheet:has(#about.is-route) .running-head { margin-inline-start: 0; }
+/* Keep the title margin inside the About fragment when opening a direct link. */
+#about.is-route { display: flow-root; }
+#about h1 {
+  margin: 7cqh 0 8.5cqh;
+  /* Fit the full name inside the 34em text column or the narrow frame. */
+  font: 400 min(5.4em, 11.5cqw, 14cqh, 8.5rem)/1.04 var(--serif);
+  text-align: left;
+}
+#about h1 em { display: inline-block; position: relative; }
+.chef-name {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+.chef-name[aria-expanded="true"] {
+  color: var(--navy);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chef-name { transition: color .16s ease; }
+}
+/* Keep the photo just after the last letter without reflowing the line. */
+#chef-portrait {
+  position: absolute;
+  left: calc(100% + .13em);
+  bottom: 0;
+  height: .92em;
+  width: auto;
+  pointer-events: none;
+}
+#about p { margin: 0 0 1.25em; text-wrap: pretty; }
+#about > a { display: inline-block; font-size: .84em; margin-top: 1.25em; text-decoration: none; }
+#about > a:hover { text-decoration: underline; }
+#about a:is(:hover, :focus-visible) { color: var(--ink); }
+/* Experience opens like a menu entry. */
+.chef-contact {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .3em 1em;
+  color: var(--rose);
+  font-size: .95em;
+  margin-top: 2.05em;
 }
-header, .index-heading { justify-content: space-between; }
-header { padding: 1.7rem 5vw; }
-header a { text-decoration: none; }
-.name { gap: .55rem; font-size: 1.55rem; font-weight: bold; letter-spacing: -.055em; }
-nav { gap: 2.2rem; font-size: 1.1rem; }
-nav a:hover, body:not(:has(#about:target)) a[href="#menu"]:not(.name),
-body:has(#about:target) nav a[href="#about"] { text-decoration: underline; }
-main { width: min(82%, 68rem); margin: 0 auto 5rem; }
-h1 {
-  margin: clamp(2rem, 7vh, 6rem) 0 0;
-  text-align: center;
-  font: 400 min(13.2vw, 11rem)/1.08 var(--display);
-  letter-spacing: -.075em;
+.chef-contact a, .portfolio-actions a { text-underline-offset: .18em; text-decoration-thickness: 1px; }
+.portfolio-actions {
+  font-family: var(--typewriter);
+  font-weight: 300;
+  display: grid;
+  grid-template-columns: max-content max-content;
+  align-items: center;
+  justify-content: start;
+  column-gap: 1em;
 }
-h1 em { letter-spacing: -.085em; }
-.intro { margin: 1rem 0 clamp(3.5rem, 10vh, 8rem); text-align: center; font-size: 1.15rem; }
-.index-heading, .number {
-  font: .875rem/1.4 'Courier New', monospace;
-  letter-spacing: .05em;
-  text-transform: uppercase;
+.portfolio-prompt {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: .3em;
+  font-size: 1.32em;
+  font-style: italic;
+  line-height: 1.15;
+  letter-spacing: -.025em;
 }
-.index-heading { padding-bottom: .8rem; border-bottom: 1px solid; }
-h2 { font: inherit; margin: 0; }
-details:last-child { border-bottom: 1px solid; padding-bottom: .65rem; }
-details:first-of-type { padding-top: .65rem; }
-summary {
-  padding: .85rem 0;
+.portfolio-prompt::before {
+  content: "";
+  width: .9em;
+  height: 1em;
+  background: currentColor;
+  mask: url("assets/menu/to-go.svg") center / contain no-repeat;
+  transform-origin: 50% 20%;
+}
+.portfolio-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: .23em;
+  min-height: 2em;
+  white-space: nowrap;
+}
+.portfolio-save svg { width: 1em; height: 1em; }
+.chef-contact .portfolio-actions {
+  flex-basis: 100%;
+  font-size: max(.875rem, .83em);
+  grid-template-columns: 1fr max-content max-content;
+  margin-block: 2.85em .75em;
+}
+.chef-contact .portfolio-prompt { grid-column: auto; font-size: 1.12em; }
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-prompt::before { transition: transform .2s ease-out; }
+  .portfolio-actions:is(:hover, :focus-within) .portfolio-prompt::before { transform: translateY(-.1em) rotate(-12deg); }
+  .menu-mast .portfolio-save:hover svg { transform: translateY(2px); }
+}
+@container frame (max-width: 640px) {
+  .chef-contact .portfolio-actions { grid-template-columns: max-content max-content; }
+  .chef-contact .portfolio-prompt { grid-column: 1 / -1; }
+  .portfolio-actions a { min-height: 40px; }
+}
+@container frame (max-width: 275px) {
+  .portfolio-actions { column-gap: .65em; }
+}
+.chef-history {
+  --section-ink: var(--navy);
+  --accent: var(--rose);
+  --rule: #ffdaeb58;
+  margin-block: 3.1em 1.55em;
+}
+.chef-history[aria-labelledby="education-heading"] {
+  --section-ink: var(--wine);
+}
+.chef-history .course-heading {
+  position: relative;
+  min-height: auto;
+  gap: 0;
+  margin-bottom: .42em;
+  font-size: clamp(1rem, 1.02em, 2rem);
+}
+.chef-history .course-heading::before { position: absolute; left: .55em; }
+.chef-history .course-heading h2 {
+  padding: .35em .7em .35em 1.8em;
+  background: var(--section-ink);
+}
+.chef-history .course-heading::after { content: none; }
+.chef-history details:first-of-type summary, .chef-history li:first-child { border-top: 0; }
+.chef-history ul { list-style: none; margin: 0; padding: 0; }
+.chef-history :is(summary, li) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .35em 1em;
+  align-items: baseline;
+  padding: 1.15em 0;
+  border-top: 1px solid var(--rule);
+}
+.chef-history summary {
+  grid-template-columns: minmax(0, 1fr) auto auto;
   cursor: pointer;
   list-style: none;
-  font: 400 clamp(1.75rem, 3vw, 2.65rem)/1.2 var(--display);
-  letter-spacing: -.045em;
 }
-summary::-webkit-details-marker { display: none; }
-.number { width: 3rem; }
-.dots {
-  flex: 1;
-  height: 2px;
-  margin: .38em .55em 0;
-  background: radial-gradient(circle, currentColor 1px, transparent 1.1px) left center / 7px 2px repeat-x;
-  opacity: .65;
+.chef-history summary::-webkit-details-marker { display: none; }
+.chef-history .expand { grid-area: 1 / 3 / 3; align-self: center; color: var(--rose); margin: 0; }
+.chef-history summary:hover .chef-place, .chef-history details[open] .chef-place { color: var(--rose); }
+.chef-history .chef-place { font-size: 1.18em; line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+.chef-history .chef-date {
+  font: 300 .85em/1.45 var(--typewriter);
+  color: var(--rose);
 }
-.type { font: 1.05rem Arial, sans-serif; letter-spacing: normal; }
-summary::after { content: '+'; margin-left: 1.65rem; font: 1.6rem Arial, sans-serif; }
-details[open] summary::after { content: '−'; }
-summary:hover, summary:focus-visible { color: #8d47ed; }
-details p { margin: 0 0 1.4rem 3rem; max-width: 37rem; }
-#about { display: none; max-width: 43rem; margin: auto; font-size: 1.25rem; }
-#about h1 { font-size: min(14vw, 8rem); margin-bottom: 3rem; }
-#about:target { display: block; }
-#about:target + #menu { display: none; }
-@media (max-width: 680px) {
-  header { padding: 1.2rem 6vw; }
-  nav { gap: 1.3rem; font-size: 1rem; }
-  main { width: 88%; }
-  h1 { font-size: 14vw; margin-top: 3.5rem; }
-  .intro { font-size: 1rem; margin-bottom: 4rem; }
-  summary { display: grid; grid-template-columns: 2rem 1fr auto; gap: .3rem; padding: 1rem 0; }
-  .type { grid-area: 2 / 2; font-size: .95rem; }
-  .dots { display: none; }
-  summary::after { grid-area: 1 / 3 / 3; margin: 0; }
-  details p { margin-left: 2.3rem; }
-  #about { font-size: 1.1rem; }
+.chef-history .chef-role, .chef-history .chef-honor { grid-column: 1 / 3; font-size: .92em; line-height: 1.28; }
+.chef-history .chef-honor { font-style: italic; color: var(--rose); }
+#about .chef-history p { font-size: .95em; margin: 0; padding: 0 1.5em 1.55em 0; }
+.chef-history :is(ul, details:last-child) { border-bottom: 1px solid var(--rule); }
+@container frame (max-width: 560px) {
+  .chef-contact { row-gap: .55em; }
+  .chef-contact .portfolio-actions { row-gap: .35em; }
+  .chef-history { margin-top: 2.75em; }
+  .chef-history :is(summary, li) { grid-template-columns: 1fr; gap: .34em .6em; }
+  .chef-history summary { grid-template-columns: minmax(0, 1fr) auto; }
+  .chef-history .expand { grid-area: 1 / 2 / 4; }
+  .chef-history :is(.chef-date, .chef-role, .chef-honor) { grid-column: 1; }
+  .chef-history .chef-date { grid-row: 1; }
+  #about .chef-history p { padding-right: 0; }
 }
-section { scroll-margin-top: 14rem; }
+@container (max-width: 560px) {
+  #about { font-size: 1rem; }
+  #about h1 { margin: 4.5cqh 0 7cqh; }
+}
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
+/* Translucent rose halos behind the fingertip, with occasional tiny stars. */
+.scent-trail {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 999;
+  pointer-events: none;
+}
+.custom-cursor { position: fixed; top: 0; left: 0; will-change: translate; z-index: 1000; width: 64px; height: 64px; transform: translate(-28px, -12px); pointer-events: none; }
+.custom-cursor[hidden] { display: none; }
+.custom-cursor img { position: absolute; width: 100%; height: 100%; object-fit: contain; }
+/* Align the top centre of the blade, accounting for the transparent margins. */
+.custom-cursor.is-chef { width: 72px; height: 72px; transform: translate(-53.37%, -16.78%); }
+.cursor-open, .cursor-grab, .cursor-spatula { visibility: hidden; }
+.is-chef .cursor-spatula { visibility: visible; }
+.is-chef .cursor-hand, .is-marinating .cursor-hand { visibility: hidden; }
+.is-marinating .cursor-open { visibility: visible; }
+.is-marinating.is-grabbing .cursor-open { visibility: hidden; }
+.is-marinating.is-grabbing .cursor-grab { visibility: visible; }
+@media (hover: hover) and (pointer: fine) {
+  .has-custom-cursor, .has-custom-cursor * { cursor: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-marinating.is-grabbing .cursor-open { visibility: visible; }
+  .is-marinating.is-grabbing .cursor-grab { visibility: hidden; }
+}

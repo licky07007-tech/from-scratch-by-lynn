@@ -1,0 +1,265 @@
+/* In an expanded row the name opens the full project. The minus still closes it. */
+.project-title, .research h3 a { text-decoration: none; }
+.project-title:not([href]) { pointer-events: none; }
+.project-title[href]::after {
+  content: " →";
+  font-size: .78em;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.project-title[href]:hover, .research h3 a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .16em;
+}
+.preview-photo { display: block; }
+
+/* A small print over the dotted leader. Never intercept the row's click. */
+.menu-peek {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  translate: -50% -50%;
+  box-shadow: 0 0 0 1px #ffd6e5, 0 4px 14px #070e2e66;
+}
+@container frame (max-width: 925px) {
+  #courses :is(.project-title, .type) { justify-self: start; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .menu-peek:not([hidden]) { animation: peek-in .14s ease-out; }
+  @keyframes peek-in { from { opacity: 0; scale: .96; } }
+}
+
+/* Use the same frame, header grid and scroll surface as the two menu pages. */
+.project { display: none; }
+.sheet:has(.project.is-route) header {
+  position: sticky;
+  background: var(--paper);
+}
+.sheet:has(.project.is-route) :is(.imprint, .running-head) { border-bottom: 0; }
+.sheet:has(.project.is-route) nav a[data-route="menu"] { position: relative; }
+.sheet:has(.project.is-route) nav a[data-route="menu"]::before {
+  position: absolute;
+  right: 113%;
+  content: "←";
+}
+.project.is-route {
+  --space: clamp(24px, 5cqh, 70px);
+  display: block;
+  padding: 0 var(--gutter);
+  font: 400 clamp(1.1rem, min(1.69cqw, 3.22cqh), 2rem)/1.34 var(--serif);
+}
+.project-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.76fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--gutter);
+  padding-block: var(--space);
+}
+.project-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: top left;
+}
+video.project-photo { aspect-ratio: 16 / 9; background: #100f0e; }
+.project-intro {
+  min-width: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+}
+.project-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .35em .65em;
+}
+.project-date {
+  color: var(--accent);
+  font: 300 clamp(.8rem, min(1.16cqw, 2.18cqh), 1.35rem)/1.2 var(--typewriter);
+  white-space: nowrap;
+}
+.project-kind {
+  display: flex;
+  align-items: center;
+  gap: .63em;
+  color: var(--accent);
+  font: 700 clamp(.79rem, min(1.15cqw, 2.15cqh), 1.28rem)/1.2 "Helvetica Neue", Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .025em;
+}
+.project-kind::before { width: 1.08em; flex: none; }
+.project h1 {
+  margin: .35em 0 .33em;
+  font: 400 clamp(2.45rem, min(5.48cqw, 9.5cqh), 6.3rem)/.97 var(--serif);
+  letter-spacing: -.045em;
+  text-align: left;
+  text-wrap: balance;
+}
+.project p { margin: 0; text-wrap: pretty; }
+.project h1:focus { outline: none; }
+.project-actions, .project-end {
+  display: flex;
+  align-items: baseline;
+  gap: .6em 1em;
+  flex-wrap: wrap;
+  color: var(--accent);
+  font-size: max(.95rem, .88em);
+}
+.project-actions { margin-top: auto; padding-top: 1.1em; column-gap: 1.4em; }
+.project button {
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+}
+.project a { text-decoration: none; }
+.project :is(button,a) { padding-block: .42em; }
+.project :is(button,a):hover { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
+.project-demo::after { content: " ↗"; }
+.chapter {
+  display: grid;
+  gap: var(--gutter);
+  padding: var(--space) 0 calc(var(--space) * 1.45);
+}
+.chapter:has(> .chapter-copy:only-child) { padding-bottom: 0; }
+.chapter-copy { display: grid; gap: .72em; }
+.chapter-copy p { max-width: 65ch; }
+.chapter h2 {
+  color: var(--accent);
+  margin: 0;
+  font: 400 clamp(1.8rem, 3.48cqw, 4.7rem)/1.02 var(--serif);
+  letter-spacing: -.036em;
+  text-wrap: balance;
+}
+.plates { display: flex; gap: 1.35cqw; align-items: flex-start; }
+/* Weight each column by the original aspect ratio to preserve the whole image. */
+.plates img { min-width: 0; height: auto; width: 100%; flex: var(--ratio, 1) 1 0%; }
+
+.project .space-link { padding: 0; }
+.motion-pair {
+  width: min(100%, 97cqh);
+  margin-inline: auto;
+  scroll-margin-top: 1.5cqh;
+}
+.motion-pair button { margin-top: .5em; color: var(--accent); }
+.project-end { justify-content: space-between; padding: 1em 0 2em; }
+@container frame (max-width: 925px) or (max-aspect-ratio: 1/1) {
+  .project.is-route { --space: clamp(20px, 4cqh, 48px); }
+  .project-lead { grid-template-columns: minmax(0, 1fr); gap: 1.1em; padding-top: 0; }
+  .project h1 { font-size: clamp(2.25rem, 9cqw, 4.6rem); }
+  .project-photo { width: calc(100% + 2 * var(--gutter)); margin-inline: calc(-1 * var(--gutter)); }
+  .chapter { gap: 1.15em; }
+  .chapter-copy { gap: .65em; }
+  .project :is(button,a) { min-height: 44px; }
+}
+@container frame (max-width: 560px) {
+  .plates { flex-direction: column; gap: .75em; }
+  .plates img { flex: none; }
+  .motion-pair { display: flex; flex-direction: column; }
+  .motion-pair button { order: -1; margin: 0 0 .5em; align-self: flex-start; }
+  .project.is-route { font-size: 1.05rem; }
+  .project-actions, .project-end { gap: 0 .7em; }
+}
+
+/* Frame the poster and VIP pass together, leaving the process grid off to the right.
+   Use the same crop in the preview and the detail for the zoom transition. */
+.preview-photo[data-route="xg"] img, #xg .project-photo, .menu-peek[data-project="xg"] {
+  aspect-ratio: 1670 / 1228;
+  object-fit: cover;
+  object-position: left center;
+}
+@container frame (width > 925px) and (aspect-ratio > 1/1) {
+  #xg .project-lead {
+    --pair-width: calc((93.8cqh - var(--mast) - 2 * var(--space)) * 1.36);
+    grid-template-columns: minmax(0, min(61.5%, var(--pair-width))) minmax(0, 1fr);
+  }
+}
+@container frame (max-width: 925px) and (orientation: landscape) {
+  #xg .project-photo {
+    max-width: calc((90cqh - var(--mast)) * 1.36);
+    justify-self: center;
+    margin-inline: 0;
+  }
+}
+
+/* Min uses the complete portrait print at both ends of the zoom. */
+.preview-photo[data-route="min"] img {
+  width: min(100%, 28cqh);
+  margin-inline: auto;
+}
+#min .project-photo {
+  width: min(100%, 47cqh);
+  justify-self: center;
+  margin-inline: 0;
+}
+@container frame (width > 925px) {
+  .research:has(.preview-photo[data-route="min"]) {
+    grid-template-columns: minmax(0, min(46%, 28cqh)) minmax(0, 1fr);
+  }
+}
+@container frame (width > 925px) and (aspect-ratio > 1/1) {
+  #min .project-lead {
+    --print-width: calc((93.8cqh - var(--mast) - 2 * var(--space)) * .7067);
+    grid-template-columns: minmax(0, min(46%, var(--print-width))) minmax(0, 36cqw);
+    justify-content: center;
+    column-gap: 6.5cqw;
+  }
+  #min .project-photo { width: 100%; }
+}
+
+/* During the hand-off the old menu is inert. Its original cover and index
+   remain visible beneath the moving photograph, without a duplicated page. */
+.sheet.is-opening {
+  --slide: 610ms cubic-bezier(.59,0,.16,1) both;
+}
+.sheet.is-opening::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--fold);
+  background: var(--cover);
+  animation: leave-cover var(--slide);
+}
+.sheet.is-opening:has(.project.is-route) header { background: transparent; }
+.sheet.is-opening #menu {
+  --ink: #a5202a;
+  --accent: #b5262b;
+  color: var(--ink);
+  display: grid;
+  grid-template-columns: var(--fold) minmax(0,1fr);
+  position: absolute;
+  inset: var(--mast) 0 0;
+  z-index: 1;
+  overflow: clip;
+  pointer-events: none;
+}
+.is-opening .menu-cover { position: static; animation: leave-cover var(--slide); }
+.is-opening #courses {
+  transform: translateY(var(--list-offset));
+  animation: clear-list 240ms ease-out both;
+}
+.is-opening #courses .research { animation: none; }
+.is-opening #courses .preview-photo { visibility: hidden; }
+.is-opening .project-photo { position: relative; z-index: 2; }
+.is-opening :is(.project-intro,.project-story) {
+  animation: show-story 420ms 240ms cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes leave-cover { to { transform: translateX(-101%); } }
+@keyframes clear-list { to { opacity: 0; } }
+@keyframes show-story { from { opacity: 0; transform: translateY(14px); } }
+@container frame (max-width: 720px) or (max-height: 430px) or (max-aspect-ratio: 4/5) {
+  .sheet.is-opening::before, .sheet.is-opening .menu-mast { display: none; }
+  .sheet.is-opening #menu { display: block; top: 0; }
+  .is-opening .course-filters {
+    position: absolute;
+    inset: var(--filters-y) 0 auto;
+    animation: leave-cover var(--slide);
+  }
+  .is-opening #courses { transform: translateY(var(--list-y)); }
+  .sheet.is-opening header { animation: show-story 260ms 200ms ease both; }
+}

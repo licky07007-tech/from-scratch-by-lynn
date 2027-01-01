@@ -1,0 +1,313 @@
+/* Keep the original light fallback for project names and expanded titles. */
+@font-face {
+  font-family: "Fraunces Menu";
+  src: url("fonts/fraunces-latin-300-normal.woff2") format("woff2");
+  font-weight: 300;
+  font-display: swap;
+}
+
+/* Pink cover and midnight blue listings inside the kitchen frame. */
+.sheet:has(:is(#menu, .project).is-route) {
+  --paper: var(--navy);
+  --cover: #f4a7bf;
+  --rule: #ffc1da85;
+  --small: clamp(.78rem, min(1.4cqw, 2.45cqh), 1.35rem);
+}
+.sheet:has(#menu.is-route) {
+  --ink: #a5202a;
+  --accent: #b5262b;
+  --rose: #801323;
+  --spread: linear-gradient(to right, var(--cover) var(--fold), var(--paper) var(--fold));
+  background: var(--spread);
+}
+.sheet:has(#menu.is-route) .running-head,
+.sheet:has(.project.is-route),
+#courses {
+  --ink: #fff5e9;
+  --accent: #ffafce;
+  --rose: var(--accent);
+  color: var(--ink);
+}
+.sheet:has(:is(#menu, .project).is-route) .pages {
+  background: transparent;
+  scrollbar-color: var(--rule) transparent;
+  scroll-padding-top: var(--mast);
+}
+.sheet:has(#menu.is-route)::before,
+.sheet:has(#menu.is-route)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+.sheet:has(#menu.is-route)::before {
+  left: var(--fold);
+  width: 3.4cqw;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, #903b3210 30%, #652e251e 48%, #060c2866 51%, transparent);
+}
+.sheet:has(#menu.is-route)::after {
+  background: url("assets/home/grain.svg") 0 0 / 136px repeat;
+  opacity: .22;
+  mix-blend-mode: multiply;
+}
+.sheet:has(#menu.is-route) header { background: var(--spread); }
+.sheet:has(#menu.is-route) :is(.imprint, .running-head) { border-color: var(--ink); }
+.sheet:has(#menu.is-route) .imprint .name { filter: drop-shadow(0 1px 0 #93223865); }
+.sheet:has(#menu.is-route) .menu-only {
+  display: inline;
+  font: 300 var(--small)/1.15 var(--typewriter);
+  letter-spacing: .045em;
+  white-space: nowrap;
+}
+#menu {
+  --page-height: calc(93.8cqh - var(--mast));
+  --page-foot: 2.2cqh;
+  scroll-margin-top: var(--mast);
+  align-items: start;
+  font-family: var(--serif);
+}
+.menu-cover {
+  position: sticky;
+  top: var(--mast);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: var(--page-height);
+  padding: 4.4cqh var(--gutter) var(--page-foot);
+}
+#menu h1 { width: 100%; margin: 0; color: var(--accent); }
+#menu h1 svg { display: block; width: 100%; height: auto; }
+.menu-mast .portfolio-actions {
+  margin-top: 2.5em;
+  font-size: clamp(.875rem, min(1.36cqw, 2.55cqh), 1.5rem);
+  line-height: 1.4;
+}
+.menu-mast .portfolio-actions a:hover { color: var(--rose); }
+.course-filters:not([hidden]) {
+  display: grid;
+  border-top: 1.5px solid var(--ink);
+}
+.course-filters button {
+  display: grid;
+  grid-template-columns: 1.65em 1fr auto;
+  align-items: center;
+  min-height: clamp(34px, 6.12cqh, 75px);
+  padding: .12em .42em .12em .1em;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  color: inherit;
+  background: transparent;
+  font: 400 clamp(1rem, min(1.85cqw, 3.48cqh), 2.46rem)/1.12 var(--serif);
+  letter-spacing: -.035em;
+  text-align: left;
+  cursor: pointer;
+}
+.course-filters button::before, .course-heading::before, .project-kind::before {
+  content: "";
+  width: 1em;
+  aspect-ratio: 1;
+  place-self: center;
+  background: currentColor;
+  clip-path: polygon(43% 0,57% 0,58% 31%,81% 9%,91% 19%,69% 42%,100% 43%,100% 57%,69% 58%,91% 81%,81% 91%,58% 69%,57% 100%,43% 100%,42% 69%,19% 91%,9% 81%,31% 58%,0 57%,0 43%,31% 42%,9% 19%,19% 9%,42% 31%);
+}
+.course-filters button::before { width: .82em; opacity: 0; }
+.course-filters button[aria-pressed=true] { background: var(--ink); color: var(--cover); font-style: italic; }
+.course-filters button[aria-pressed=true]::before { opacity: 1; }
+.qty { font: 300 var(--small)/1 var(--typewriter); letter-spacing: .02em; }
+/* Both columns share a baseline. Expanded work can scroll past it. */
+#courses {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: var(--page-height);
+  padding: 0 var(--gutter) var(--page-foot);
+}
+.course:not([hidden]) + .course { margin-top: 2.6cqh; }
+.course-heading {
+  display: flex;
+  align-items: center;
+  gap: .46em;
+  min-height: max(40px, 7.85cqh);
+  font-size: clamp(1.16rem, min(2.48cqw, 4.6cqh), 3.55rem);
+  color: var(--accent);
+}
+.course-heading::before { width: .78em; flex-shrink: 0; }
+.course-heading h2 {
+  margin: 0;
+  font: 900 1em/1.03 "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -.045em;
+}
+.course-heading::after { content: ""; flex: 1; border-top: 1px solid var(--rule); }
+.course details { border-top: 1px solid var(--rule); }
+.course details:last-child { border-bottom: 1px solid var(--rule); }
+#courses :is(.number, .expand) { color: var(--accent); }
+#courses summary {
+  display: flex;
+  align-items: center;
+  gap: 1.05cqw;
+  min-height: max(44px, 8.5cqh);
+  list-style: none;
+  font: 400 clamp(1.2rem, min(2.36cqw, 4.6cqh), 3.1rem)/1.1 var(--serif);
+  letter-spacing: -.042em;
+  cursor: pointer;
+}
+#courses summary::-webkit-details-marker { display: none; }
+.project-title, .research h3 {
+  font-family: var(--serif-face), "Fraunces Menu", Fraunces, Georgia, serif;
+  font-weight: 300;
+  letter-spacing: -.024em;
+}
+.project-title { font-size: max(1rem, .87em); }
+.number {
+  flex: none;
+  display: grid;
+  align-self: stretch;
+  place-items: center;
+  width: 1.95em;
+  padding-right: .36em;
+  font: italic 300 .85em/1.1 var(--typewriter);
+  border-right: 1px solid var(--rule);
+}
+.dots {
+  flex: 1;
+  height: 2px;
+  margin-top: .28em;
+  background: radial-gradient(circle, var(--rule) .95px, transparent 1.1px) left center / 6px 2px repeat-x;
+}
+.type {
+  color: #f2d9ed;
+  font: 400 clamp(.77rem, min(1.14cqw, 2.15cqh), 1.24rem)/1.2 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -.01em;
+}
+.expand {
+  position: relative;
+  flex: none;
+  width: .7em;
+  aspect-ratio: 1;
+  margin: 0 .25em 0 .12em;
+}
+.expand::before, .expand::after {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 1px) 0 auto;
+  height: 2px;
+  background: currentColor;
+}
+.expand::after { transform: rotate(90deg); }
+details[open] .expand::after { transform: none; }
+#courses details[open] summary { background: #ffafce2b; }
+#menu :is(button, summary):focus-visible { outline: 2px solid var(--ink); outline-offset: -3px; }
+@media (hover: hover) {
+  .course-filters button[aria-pressed=false]:hover { background: #ffe8cb66; }
+  .course-filters button[aria-pressed=false]:hover::before { opacity: .6; }
+  #courses summary:hover { background: #ffafce18; }
+}
+.research {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 2cqw;
+  align-items: start;
+  margin: 0;
+  padding: 2.8cqh 0;
+  color: var(--ink);
+}
+.research img { display: block; width: 100%; height: auto; }
+.research h3 { font-size: clamp(1.08rem, 1.7cqw, 2rem); margin: 0 0 .55em; line-height: 1.12; }
+@container frame (width > 925px) {
+  /* Align the first capital with the photo, excluding the font's top leading. */
+  .research h3 { text-box: trim-start cap alphabetic; }
+}
+.research p { font-size: clamp(.94rem, 1.24cqw, 1.32rem); line-height: 1.4; margin: 0; }
+.research figcaption > a { display: inline-block; margin-top: .65em; color: var(--accent); font-style: italic; text-underline-offset: .18em; }
+.research figcaption > a::after { content: " ↗"; }
+.research figcaption > a[data-route]::after { content: " →"; }
+
+/* Fit eight rows in the full index without changing filtered views. */
+@container frame (width > 925px) and (height > 430px) {
+  #courses:not(:has(.course[hidden])) summary { min-height: max(38px, 6.65cqh); }
+  #courses:not(:has(.course[hidden])) .course-heading { min-height: max(38px, 7cqh); }
+  #courses:not(:has(.course[hidden])) .course + .course { margin-top: 1.85cqh; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .course-filters button, #courses summary { transition: background-color .15s, color .15s; }
+  .expand::after { transition: transform .18s; }
+  .research { animation: open-print .22s ease-out both; }
+  @keyframes open-print { from { opacity: 0; transform: translateY(4px); } }
+}
+
+/* A narrow menu reads down the page. Keep the index within reach. */
+@container frame (max-width: 925px) {
+  #courses summary {
+    display: grid;
+    grid-template-columns: 2em minmax(0, 1fr) auto;
+    gap: .13em .55em;
+    font-size: clamp(1.16rem, min(2.7cqw, 3.55cqh), 1.7rem);
+    padding-block: .18em;
+  }
+  .number { grid-area: 1 / 1 / 3; width: auto; }
+  .project-title { grid-area: 1 / 2; align-self: end; }
+  .type { grid-area: 2 / 2; align-self: start; }
+  .expand { grid-area: 1 / 3 / 3; }
+  .dots { display: none; }
+  .research { grid-template-columns: 1fr; gap: 1em; padding: 1rem 0 1.4rem; }
+}
+@container frame (max-width: 720px) or (max-height: 430px) or (max-aspect-ratio: 4/5) {
+  .sheet:has(#menu.is-route) { --spread: var(--paper); }
+  .sheet:has(#menu.is-route)::before { display: none; }
+  .sheet:has(#menu.is-route) .pages { scroll-padding-top: 46px; }
+  .sheet:has(#menu.is-route) header { background: var(--cover); }
+  /* The navigation moves onto the pink cover in the stacked layout. */
+  .sheet:has(#menu.is-route) .running-head { --ink: inherit; --rose: inherit; color: inherit; }
+  #menu.is-route { display: block; }
+  .menu-cover { display: contents; }
+  .menu-mast {
+    background: var(--cover);
+    padding: 1cqh var(--gutter) 1.4cqh;
+  }
+  .menu-mast .portfolio-actions { margin-top: 1.6em; font-size: .875rem; }
+  #menu h1 svg { max-height: 27cqh; }
+  .course-filters:not([hidden]) {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    grid-template-columns: repeat(4, 1fr);
+    background: var(--cover);
+    border-top: 1px solid var(--ink);
+  }
+  .course-filters button {
+    display: flex;
+    justify-content: center;
+    gap: .45em;
+    font: 400 clamp(.9rem, 2.6cqw, 1.2rem)/1.15 var(--serif);
+    letter-spacing: -.025em;
+    min-height: 44px;
+    padding: .45em .22em;
+  }
+  .course-filters button::before { display: none; }
+  .course-filters .qty { font-size: .7em; }
+  .course-filters button + button { border-left: 1px solid var(--ink); }
+  #courses { display: block; min-height: 0; padding: .6rem var(--gutter) 1.5rem; }
+  #courses summary { min-height: 58px; font-size: clamp(1.15rem, 4.25cqw, 1.65rem); }
+  .course-heading { font-size: clamp(1.02rem, 4.3cqw, 1.65rem); min-height: 46px; }
+  .course:not([hidden]) + .course { margin-top: .75rem; }
+  .type { font-size: clamp(.76rem, 2.8cqw, .94rem); }
+}
+@container frame (max-width: 575px) {
+  .sheet:has(#menu.is-route) .pages { scroll-padding-top: 82px; }
+  .course-filters:not([hidden]) { grid-template-columns: 1fr 1fr; }
+  .course-filters button { font-size: clamp(.86rem, 3.8cqw, 1.1rem); min-height: 40px; }
+  .course-filters button:nth-child(odd) { border-left: 0; }
+}
+@container frame (max-width: 342px) {
+  #courses summary { font-size: 1.02rem; grid-template-columns: 1.7em minmax(0, 1fr) auto; }
+}
+@container frame (max-width: 310px) {
+  .sheet:has(#menu.is-route) .menu-only { font-size: .7rem; }
+}
+@container frame (max-width: 258px) {
+  .sheet:has(#menu.is-route) .menu-only { display: none; }
+}

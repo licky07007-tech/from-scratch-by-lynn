@@ -1,0 +1,315 @@
+/* The belt and signature frame both scenes. */
+.kitchen {
+  --edge: #102e58;
+  --line: #1b305a;
+  --belt-width: clamp(8px, 1.75vmin, 38px);
+  --rim: calc(1.65 * var(--belt-width));
+  --outline: clamp(1px, .19vmin, 3px);
+  --serve: 24s;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #001328;
+}
+.kitchen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url("assets/home/grain.svg");
+  opacity: .14;
+}
+.cabinet {
+  position: relative;
+  width: min(88%, 185dvh);
+  height: 87%;
+  max-height: 160vw;
+  background: var(--edge);
+  border-radius: calc(2 * var(--belt-width));
+  box-shadow: 0 0 0 .55vmin var(--edge), 0 1vmin 3vmin #0008;
+}
+.belt {
+  position: absolute;
+  inset: 0;
+  fill: none;
+  pointer-events: none;
+  overflow: visible;
+}
+.belt rect {
+  x: calc(var(--belt-width) * .68);
+  y: calc(var(--belt-width) * .68);
+  width: calc(100% - var(--belt-width) * 1.36);
+  height: calc(100% - var(--belt-width) * 1.36);
+  rx: calc(var(--belt-width) * 1.45);
+}
+.rail {
+  /* Keep the pale inset inside the same curve as its navy stroke. */
+  fill: #edcece;
+  stroke: var(--edge);
+  stroke-width: calc(var(--belt-width) * 1.46);
+}
+.blocks {
+  stroke: #f9b6f2;
+  stroke-width: var(--belt-width);
+  /* 80 whole blocks on the closed path at every screen size. */
+  stroke-dasharray: 1.04 .96;
+  animation: convey 1.15s linear infinite;
+}
+@keyframes convey {
+  to { stroke-dashoffset: -2; }
+}
+.inlay {
+  position: absolute;
+  inset: calc(var(--rim) + .4vmin) calc(var(--rim) + 1.1vmin);
+  --lane: min(15.7%, 21dvh);
+  border: var(--outline) solid var(--line);
+  border-radius: .8vmin 1.1vmin 1vmin 1.2vmin;
+  overflow: hidden;
+  background: var(--line);
+}
+.ingredients {
+  position: absolute;
+  inset-block: 0;
+  width: var(--lane);
+  z-index: 2;
+  background: var(--line);
+  box-shadow: 0 0 0 var(--outline) var(--line);
+  overflow: hidden;
+  pointer-events: none;
+}
+.ingredients.left { left: 0; --exit: -26%; transform-origin: left center; }
+.ingredients.right { right: 0; --exit: 26%; transform-origin: right center; }
+.reel {
+  display: block;
+  /* Bleed past both clipped edges so fractional SVG pixels never reveal the wall. */
+  width: calc(100% + 2px);
+  margin-inline: -1px;
+  animation: serve var(--serve) linear infinite;
+}
+.right .reel { animation-direction: reverse; }
+/* One four-print repeat. The right lane starts two prints ahead without mirroring the type. */
+@keyframes serve { to { transform: translateY(-20%); } }
+.stage {
+  position: absolute;
+  inset: 0;
+  container: frame / size;
+}
+.welcome, .sheet, .pages {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.station {
+  position: absolute;
+  inset: 0 calc(var(--lane) + var(--outline));
+  container: stage / size;
+  overflow: clip;
+  z-index: 3;
+  pointer-events: none;
+}
+.welcome {
+  --counter-height: 28%;
+  /* Clip the rising fryer without letting the scene scroll away from the frame. */
+  overflow: clip;
+  background: radial-gradient(ellipse at 51% 41%, #244784, #1c3e78 75%, #19376d);
+}
+.welcome::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("assets/home/crosses.svg?v=midnight-2") center / clamp(17px, 3.4vmin, 74px) repeat;
+  filter: drop-shadow(0 0 .15vmin #ffeab967);
+}
+.welcome::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 var(--counter-height);
+  height: min(16%, 18cqw);
+  background: linear-gradient(to top, #dfaaffb8, #c578ed45 43%, transparent);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.counter {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--counter-height);
+  border-top: var(--outline) solid #2b2469;
+  background: #332679;
+  z-index: 1;
+}
+.fryer {
+  --fryer-width: min(84.6cqw, 70.2cqh);
+  pointer-events: auto;
+  position: absolute;
+  width: var(--fryer-width);
+  aspect-ratio: 1060 / 1170;
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  text-decoration: none;
+  color: #552474;
+  -webkit-tap-highlight-color: transparent;
+}
+.fryer::before {
+  content: "";
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  height: 15%;
+  bottom: 5%;
+  background: radial-gradient(ellipse closest-side, #ffc2ecc7, #b877ea7a 53%, #9553e235 76%, transparent);
+  filter: blur(.65vmin);
+  transform: translate(var(--reflection-x, 0), var(--reflection-y, 0));
+}
+.fryer svg {
+  display: block;
+  overflow: visible;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.fryer .closed { visibility: var(--closed, visible); }
+.fryer .opened, .aromas { visibility: var(--opened, hidden); }
+.fryer:is(:focus-visible, :active), .is-serving .fryer {
+  --closed: hidden;
+  --opened: visible;
+  --waft: waft;
+  --reflection-x: -6%;
+  --reflection-y: 32%;
+}
+.fryer:focus-visible { outline: 3px dashed #ffef9f; outline-offset: 2px; border-radius: 14%; }
+@media (hover: hover) {
+  .fryer:hover {
+    --closed: hidden;
+    --opened: visible;
+    --waft: waft;
+    --reflection-x: -6%;
+    --reflection-y: 32%;
+  }
+}
+/* Keep the tail on the basket. Percentages refer to the fryer, cqw to the
+   space between the two reels. Leave 3% of that space clear on the left. */
+.fryer .aromas {
+  position: absolute;
+  right: 75%;
+  bottom: 52.56%;
+  width: min(55%, 47cqw - 25%);
+  /* Lift the curls clear of the lid as the space between the reels narrows. */
+  height: clamp(58.7%, 70% - 7.2cqw, 61.5%);
+}
+.aroma {
+  transform-box: fill-box;
+  animation: .52s ease-out both var(--waft, none);
+}
+.aroma.second { animation-delay: .32s; }
+@keyframes waft {
+  from { opacity: 0; transform: translateY(44px); clip-path: inset(45% 0 0); }
+  to { opacity: 1; transform: translateY(0); clip-path: inset(0); }
+}
+.fryer-display {
+  position: absolute;
+  left: 22.95%;
+  top: 8.6%;
+  width: 42.5%;
+  height: 28.4%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  pointer-events: none;
+}
+.wordmark {
+  text-align: center;
+  font: normal 400 calc(var(--fryer-width) * .0955)/1.04 var(--serif);
+  letter-spacing: -.016em;
+}
+.clouds {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  animation: appear 1.6s ease-out .15s both;
+}
+.clouds svg { position: absolute; overflow: hidden; }
+.top-cloud { width: min(44%, 57dvh); top: -6.7dvh; }
+.bottom-cloud { width: min(32%, 41dvh); bottom: -5.9dvh; }
+.clouds svg:nth-child(odd) { left: -6.45%; }
+.clouds svg:nth-child(even) { right: -6.45%; }
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+.signature {
+  position: absolute;
+  pointer-events: none;
+  width: min(37%, 47dvh);
+  left: 50%;
+  bottom: 3%;
+  transform: translate(-50%, 50%);
+  z-index: 4;
+}
+.sheet {
+  display: none;
+  background: var(--paper);
+  z-index: 4;
+}
+.pages {
+  background: var(--paper);
+  bottom: 6.2cqh;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #edc9ec88 transparent;
+}
+.stage:has(.is-route) .sheet { display: block; }
+/* Keep pure white ink white under the printed grain. */
+.kitchen:has(.pages .is-route)::after { mix-blend-mode: overlay; }
+.cabinet:not(.is-serving):has(.pages .is-route) :is(.welcome, .clouds) { display: none; }
+.fire {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+}
+.is-serving .fire { display: block; }
+.is-serving .signature { display: none; }
+.is-serving:not(.is-burning) .sheet { visibility: hidden; }
+.is-serving .fryer:focus-visible { outline: none; }
+.is-serving .fryer { pointer-events: none; }
+.is-serving .ingredients { animation: clear-lane .6s cubic-bezier(.52,0,.29,1) both; }
+.is-serving .clouds { animation: clear-clouds .4s ease-in both; }
+@keyframes clear-lane {
+  from { transform: translateX(0) scale(1); }
+  65% { opacity: 1; }
+  to { transform: translateX(var(--exit)) scale(.1); opacity: 0; }
+}
+@keyframes clear-clouds { to { opacity: 0; } }
+@media (max-aspect-ratio: 11/10) {
+  .cabinet { height: min(89%, 132vw); }
+  .inlay { --lane: 14.7%; }
+  .fryer { --fryer-width: min(89.1cqw, 71.1cqh); bottom: 50%; transform: translate(-50%, 57%); }
+  /* On portrait screens the fryer is centred and can be width-limited. */
+  .welcome { --counter-height: max(25.7%, 50% - 21.45cqw); }
+  .top-cloud { top: -6vw; }
+  .bottom-cloud { bottom: -4.8vw; }
+  .signature { bottom: 2%; width: 40%; }
+}
+@media (max-width: 640px) and (orientation: portrait) {
+  .cabinet { width: 92%; height: min(87%, 153vw); }
+  .clouds svg:nth-child(odd) { left: -4.3%; }
+  .clouds svg:nth-child(even) { right: -4.3%; }
+  .top-cloud { width: 51%; }
+  .bottom-cloud { width: 37%; }
+  .signature { width: 47%; bottom: 2.8%; }
+  .inlay { inset: calc(var(--rim) + 2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blocks, .reel, .clouds, .aroma { animation: none; }
+}

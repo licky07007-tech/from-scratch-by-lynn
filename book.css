@@ -1,0 +1,150 @@
+/* One sticky spread, followed by the existing menu inside the cabinet. */
+:root {
+  --cream: #fffaf0;
+  --violet: #6154ed;
+}
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+body { background: var(--cream); }
+.story { --travel: 220svh; height: calc(100dvh + var(--travel)); }
+.story:has(.pages .is-route) { height: 100dvh; }
+.kitchen { position: sticky; top: 0; }
+.kitchen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 52% 53%, rgb(255 203 228 / var(--bloom, 0)), rgb(214 175 252 / var(--bloom, 0)) 75%),
+    var(--cream);
+  opacity: var(--paper-opacity, 1);
+}
+.kitchen::after { z-index: 7; }
+.intro {
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  pointer-events: none;
+  color: #402152;
+  font-family: var(--typewriter);
+  font-weight: 300;
+}
+.intro-top {
+  position: absolute;
+  top: clamp(1.45rem, 5.3svh, 4.5rem);
+  left: 50%;
+  transform: translate(-50%, calc(-1 * var(--header-lift, 0px)));
+  pointer-events: auto;
+}
+.intro-logo img { display: block; width: clamp(4.7rem, 7.4vw, 8rem); height: auto; }
+#hello {
+  width: 100%;
+  padding-bottom: .25em;
+  margin: 0;
+  white-space: nowrap;
+  --size: min(6.95vw, 11.8svh, 10.5rem);
+  font: 300 calc(var(--size) * var(--fit, 1))/1.13 var(--typewriter);
+  letter-spacing: -.02em;
+  word-spacing: .015em;
+  text-align: center;
+}
+#hello em { font-style: italic; letter-spacing: -.01em; font-synthesis: style; }
+.line {
+  display: block;
+  width: max-content;
+  margin-inline: auto;
+  transform: translateY(calc(-1 * var(--lift, 0px)));
+}
+.line > :not(.morsel) { opacity: var(--words, 1); }
+.chef { color: var(--violet); }
+.morsel {
+  display: inline-block;
+  width: var(--stamp);
+  height: var(--stamp);
+  vertical-align: calc(.29em - var(--stamp) / 2);
+  position: relative;
+  pointer-events: none;
+  transform: translate3d(var(--sway, 0px), calc(var(--lift, 0px) + var(--drop, 0px)), 0)
+    rotate(var(--spin, 0deg));
+}
+.apple { --stamp: .714em; }
+.onion { --stamp: .82em; }
+.sauce { --stamp: .785em; }
+.pasta { --stamp: .78em; margin-inline: -.035em; }
+.cook {
+  position: absolute;
+  bottom: clamp(1.25rem, 4.8svh, 4rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .38em;
+  padding: .4rem 1rem;
+  border: none;
+  background: none;
+  font: italic 300 clamp(1.1rem, 1.48vw, 1.7rem)/1.2 var(--typewriter);
+  letter-spacing: -.025em;
+  color: inherit;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.cook svg { width: 1.65em; height: 2.2em; color: var(--violet); }
+.cook:hover, .cook:focus-visible { color: var(--violet); }
+.cook:hover svg { transform: translateY(.2em); }
+.cook, .intro-top { opacity: var(--controls, 1); }
+.story:has(.pages .is-route) .intro, .intro[hidden], .story:has(.pages .is-route) .kitchen::before { display: none; }
+
+/* On a narrow page the first clause gets its own line. */
+@media (max-aspect-ratio: 1/1) {
+  #hello { --size: 9.55vw; line-height: 1.23; }
+  .line:first-child > span:first-child { display: block; }
+  .cook { bottom: 7svh; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .intro-top { top: 3.5svh; }
+  .intro-logo img { width: 3.7rem; }
+  .cook { font-size: 1rem; bottom: 2svh; flex-direction: row; }
+  .cook svg { height: 1.45em; }
+}
+
+/* Restrict entrance transforms to the cover. The menu can still use its
+   existing outward lane animation, including when opened by a bookmark. */
+.story:not(:has(.pages .is-route)) .cabinet {
+  opacity: var(--frame, 0);
+  transform: scale(var(--page-size, .96));
+}
+.story:not(:has(.pages .is-route)) .station {
+  transform: translateY(var(--rise, 120dvh));
+}
+.story:not(:has(.pages .is-route)) .ingredients {
+  transform: translateX(calc(var(--exit) * var(--pull, 4))) scaleX(var(--unfold, 0));
+}
+.story:not(:has(.pages .is-route)) .clouds { animation: none; }
+.story:not(:has(.pages .is-route)) .clouds svg {
+  opacity: var(--corner, 0);
+  transform: scale(var(--corner-size, .52));
+}
+.clouds svg:nth-child(1) { transform-origin: top left; }
+.clouds svg:nth-child(2) { transform-origin: top right; }
+.clouds svg:nth-child(3) { transform-origin: bottom left; }
+.clouds svg:nth-child(4) { transform-origin: bottom right; }
+.story:not(:has(.pages .is-route)) .signature { opacity: var(--signature, 0); }
+.story:not(:has(.pages .is-route)):not(.arrived) :is(.blocks, .reel) { animation-play-state: paused; }
+.story:not(.arrived) .fryer { pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* Two ordinary pages, still reachable by touch and keyboard. */
+  .story:not(:has(.pages .is-route)) { height: auto; }
+  .story:not(:has(.pages .is-route)) .kitchen {
+    display: grid;
+    height: auto;
+    grid-template-rows: 100dvh 100dvh;
+    position: relative;
+  }
+  .story:not(:has(.pages .is-route)) .intro { position: relative; width: 100%; height: 100%; background: var(--cream); }
+  .story:not(:has(.pages .is-route)) .kitchen::before { display: none; }
+  .story:not(:has(.pages .is-route)) .cabinet { opacity: 1; transform: none; }
+  .story:not(:has(.pages .is-route)) :is(.station, .ingredients, .clouds svg) { transform: none; opacity: 1; }
+  .story:not(:has(.pages .is-route)) .signature { opacity: 1; }
+}
