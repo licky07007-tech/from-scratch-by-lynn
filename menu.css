@@ -226,11 +226,11 @@ details[open] .expand::after { transform: none; }
 .research figcaption > a::after { content: " ↗"; }
 .research figcaption > a[data-route]::after { content: " →"; }
 
-/* Fit eight rows in the full index without changing filtered views. */
+/* Fit nine rows in the full index without changing filtered views. */
 @container frame (width > 925px) and (height > 430px) {
-  #courses:not(:has(.course[hidden])) summary { min-height: max(38px, 6.65cqh); }
-  #courses:not(:has(.course[hidden])) .course-heading { min-height: max(38px, 7cqh); }
-  #courses:not(:has(.course[hidden])) .course + .course { margin-top: 1.85cqh; }
+  #courses:not(:has(.course[hidden])) summary { min-height: max(35px, 6.12cqh); }
+  #courses:not(:has(.course[hidden])) .course-heading { min-height: max(36px, 6.65cqh); }
+  #courses:not(:has(.course[hidden])) .course + .course { margin-top: 1.55cqh; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .course-filters button, #courses summary { transition: background-color .15s, color .15s; }

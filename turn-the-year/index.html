@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From Scratch — Lynn’s Portfolio</title>
+  <link rel="preload" href="../fonts/Compagnon-Light.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="../fonts/Compagnon-LightItalic.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=about-lines-2">
+  <link rel="stylesheet" href="../kitchen.css?v=cochin-mix-1">
+  <link rel="stylesheet" href="../book.css?v=cochin-mix-1">
+  <link rel="stylesheet" href="../menu.css?v=nine-projects-1">
+  <link rel="stylesheet" href="../projects.css?v=cochin-mix-1">
+  <script src="../routes.js?v=year-1" defer></script>
+  <script src="../book.js?v=typeset-1" defer></script>
+  <script src="../projects.js?v=peek-3" defer></script>
+  <script src="../script.js?v=scent-3" defer></script>
+  <script src="../reveal.js?v=scent-3" defer></script>
+</head>
+<body>
+  <main class="story" id="home">
+    <div class="kitchen">
+      <section class="intro" aria-labelledby="hello">
+        <a href="../" data-route="home" class="intro-top intro-logo" aria-label="Lynn, home">
+          <img src="../assets/lynn-logo.png" width="104" height="53" alt="Lynn">
+        </a>
+        <h1 id="hello" aria-label="Lynn is a graphic designer, image-maker, and a chef of ideas.">
+          <span class="line"><span>Lynn is a</span> <em>graphic designer,</em>
+            <img class="morsel apple" src="../assets/home/tools/apple.webp" alt="" width="640" height="640"></span>
+          <span class="line">
+            <img class="morsel onion" src="../assets/home/tools/onion-cream.webp" alt="" width="640" height="640">
+            <em>image-maker,</em> <span>and</span>
+            <img class="morsel sauce" src="../assets/home/tools/sauce.webp" alt="" width="640" height="640">
+          </span>
+          <span class="line"><span>a</span>
+            <img class="morsel pasta" src="../assets/home/tools/pasta.webp" alt="" width="640" height="640">
+            <em class="chef">chef of ideas.</em></span>
+        </h1>
+        <button class="cook" type="button" aria-controls="kitchen">
+          <span>Scroll to cook</span>
+          <svg viewBox="0 0 40 52" fill="none" aria-hidden="true">
+            <path d="M13 2C41 13 19 32 11 26C2 19 34 9 22 47M14 38Q18 43 22 48Q26 42 33 40" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </section>
+      <div class="cabinet" id="kitchen">
+        <!-- One closed track lets the same pink blocks travel around all four corners. -->
+        <svg class="belt" aria-hidden="true" width="100%" height="100%">
+          <rect class="rail"></rect>
+          <rect class="blocks" pathLength="160"></rect>
+        </svg>
+        <div class="inlay">
+          <div class="stage">
+            <section class="welcome" aria-label="From Scratch by Lynn">
+              <div class="counter" aria-hidden="true"></div>
+              <!-- Four inks on the same artwork used in the introduction.
+                   Five repeats cover even the narrowest portrait lanes. -->
+              <div class="ingredients left" aria-hidden="true">
+                <svg class="reel" viewBox="0 0 512 10240">
+                  <defs>
+                    <!-- The translucent selection band is printed into the onion.
+                         Cool that ink while keeping the opaque onion slices pink. -->
+                    <filter id="onion-band" color-interpolation-filters="sRGB">
+                      <feColorMatrix values="1 0 0  1.18 -1.18
+                                             0 1 0   .32  -.32
+                                             0 0 1  -.26   .26
+                                             0 0 0    1     0"/>
+                    </filter>
+                    <pattern id="produce" width="512" height="2048" patternUnits="userSpaceOnUse">
+                      <rect width="512" height="2048" fill="#102854"/>
+                      <rect width="512" height="512" fill="#e191c1"/>
+                      <image href="../assets/home/tools/pasta.webp" x="32" y="26" width="460" height="460"/>
+                      <image href="../assets/home/tools/onion-plum.webp" filter="url(#onion-band)" x="12" y="524" width="488" height="488"/>
+                      <rect y="1024" width="512" height="512" fill="#c6d1fa"/>
+                      <image href="../assets/home/tools/sauce.webp" x="20" y="1044" width="472" height="472"/>
+                      <rect y="1536" width="512" height="512" fill="#352371"/>
+                      <image href="../assets/home/tools/apple.webp" x="29" y="1568" width="454" height="454"/>
+                    </pattern>
+                  </defs>
+                  <rect width="512" height="10240" fill="url(#produce)"/>
+                </svg>
+              </div>
+              <div class="ingredients right" aria-hidden="true">
+                <svg class="reel" viewBox="0 1024 512 10240">
+                  <rect y="1024" width="512" height="10240" fill="url(#produce)"/>
+                </svg>
+              </div>
+              <div class="station">
+                <a class="fryer" href="../menu/" data-route="menu" aria-label="What’s Cooking? Open the project menu">
+                  <svg viewBox="749 280 1060 1170" aria-hidden="true">
+                    <defs>
+                      <!-- Preserve the paper cutout's alpha. The dark ink and basket lining
+                           have less green than the enamel, so they stay out of the light. -->
+                      <filter id="enamel" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"
+                              x="749" y="280" width="1060" height="1170">
+                        <feColorMatrix values="0 5 0 0 -2.15
+                                               0 5 0 0 -2.15
+                                               0 5 0 0 -2.15
+                                               0 0 0 1  0"/>
+                      </filter>
+                      <!-- The outline is the blue-rich ink in both drawings. Keep
+                           the mask on the original, unfiltered color values. -->
+                      <filter id="blue-ink" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"
+                              x="749" y="280" width="1060" height="1170">
+                        <feColorMatrix values="1.44  0  -.44 0 0
+                                              -.09  1   .09 0 0
+                                              -.26  0  1.26 0 0
+                                                0   0    0  1 0"/>
+                      </filter>
+                      <image id="fryer-shut" href="../assets/home/fryer-closed.png" width="2360" height="1640"/>
+                      <image id="fryer-out" href="../assets/home/fryer-open.png" width="2360" height="1640"/>
+                      <mask id="shell-shut" maskUnits="userSpaceOnUse" x="749" y="280" width="1060" height="1170">
+                        <use href="#fryer-shut" filter="url(#enamel)"/>
+                      </mask>
+                      <mask id="shell-out" maskUnits="userSpaceOnUse" x="749" y="280" width="1060" height="1170">
+                        <use href="#fryer-out" filter="url(#enamel)"/>
+                      </mask>
+                      <linearGradient id="violet-glaze" gradientUnits="userSpaceOnUse" x1="840" x2="1710" y1="0" y2="24">
+                        <stop stop-color="#a98aff"/>
+                        <stop offset=".13" stop-color="#e1daff"/>
+                        <stop offset=".21" stop-color="#d0c5ff"/>
+                        <stop offset=".22" stop-color="#fffaff"/>
+                        <stop offset=".25" stop-color="#f9efff"/>
+                        <stop offset=".26" stop-color="#dfcfff"/>
+                        <stop offset=".46" stop-color="#cabfff"/>
+                        <stop offset=".47" stop-color="#fff8ff"/>
+                        <stop offset=".55" stop-color="#fceeff"/>
+                        <stop offset=".56" stop-color="#dfd2ff"/>
+                        <stop offset=".81" stop-color="#d1ceff"/>
+                        <stop offset="1" stop-color="#aa8bff"/>
+                      </linearGradient>
+                      <linearGradient id="coral-heat" x1="0" y1="0" x2="0" y2="1">
+                        <stop stop-color="#ffacdf" stop-opacity="0"/>
+                        <stop offset=".32" stop-color="#ffadd8" stop-opacity=".28"/>
+                        <stop offset=".64" stop-color="#ff7399" stop-opacity=".88"/>
+                        <stop offset=".78" stop-color="#ff6285" stop-opacity=".95"/>
+                        <stop offset="1" stop-color="#ff95b3" stop-opacity=".79"/>
+                      </linearGradient>
+                      <pattern id="enamel-grain" width="480" height="480" patternUnits="userSpaceOnUse">
+                        <image href="../assets/home/grain.svg" width="480" height="480"/>
+                      </pattern>
+                      <rect id="reflections" x="749" y="280" width="1060" height="1170" fill="url(#violet-glaze)" opacity=".92"/>
+                      <rect id="drawer-heat" x="840" y="1060" width="960" height="340" fill="url(#coral-heat)"/>
+                      <rect id="satin" x="749" y="280" width="1060" height="1170" fill="url(#enamel-grain)" opacity=".18"/>
+                    </defs>
+                    <g class="closed">
+                      <use href="#fryer-shut" filter="url(#blue-ink)"/>
+                      <g mask="url(#shell-shut)">
+                        <use href="#reflections"/>
+                        <use href="#drawer-heat"/>
+                        <use href="#satin"/>
+                      </g>
+                    </g>
+                    <g class="opened">
+                      <use href="#fryer-out" filter="url(#blue-ink)"/>
+                      <g mask="url(#shell-out)">
+                        <use href="#reflections"/>
+                        <!-- The drawer shifts 90px left and 65px down when pulled out. -->
+                        <use href="#drawer-heat" x="-90" y="65"/>
+                        <use href="#satin"/>
+                      </g>
+                    </g>
+                  </svg>
+                  <!-- The viewBox runs from the plume's outer tip to the basket lip (948,720). -->
+                  <svg class="aromas" viewBox="203 138 745 582" preserveAspectRatio="none" aria-hidden="true">
+                    <image class="aroma first" href="../assets/home/aroma-1.png" width="2360" height="1640"/>
+                    <image class="aroma second" href="../assets/home/aroma-2.png" x="-105" y="24" width="2360" height="1640"/>
+                  </svg>
+                  <span class="fryer-display" aria-hidden="true">
+                    <span class="wordmark">What’s<br>Cooking?</span>
+                  </span>
+                </a>
+              </div>
+            </section>
+
+            <div class="sheet">
+              <div class="pages">
+                <header>
+                  <div class="imprint">
+                    <a class="name" href="../" data-route="home" aria-label="Lynn, home">
+                      <img src="../assets/lynn-logo.png" width="88" height="45" alt="Lynn">
+                    </a>
+                    <span class="menu-only">2024-2027</span>
+                  </div>
+                  <div class="running-head">
+                    <nav aria-label="Main">
+                      <a href="../menu/" data-route="menu">Menu</a>
+                      <a href="../about/" data-route="about">About</a>
+                    </nav>
+                  </div>
+                </header>
+                <section id="about">
+                  <h1 aria-label="Meet Chef Lynn">Meet <em>Chef <button type="button" class="chef-name" aria-controls="chef-portrait" aria-expanded="false">Lynn</button>
+                    <img id="chef-portrait" src="../assets/chef-lynn.jpg" alt="Lynn smiling behind her birthday cake" width="630" height="840" decoding="async" fetchpriority="low" hidden>
+                  </em></h1>
+                  <p>My name is Chentian Fu, but everyone calls me Lynn. I’m a graphic and motion designer pursuing an MFA at Boston University. I make books, visual identities, and animations. When friends come over, I make dinner.</p>
+                  <p>I’m very casual about that first bite. I just happen to be standing right there, watching your face. I do the same thing when you open a book I’ve designed.</p>
+                  <div class="chef-contact">
+                    <span>Boston, MA</span>
+                    <a href="mailto:lynn00@bu.edu">lynn00@bu.edu <span aria-hidden="true">↗</span></a>
+                    <span class="portfolio-actions">
+                      <span class="portfolio-prompt">Want that to go?</span>
+                      <a class="portfolio-to-go" href="https://lynn07007.github.io/" target="_blank" rel="noopener noreferrer" aria-label="PDF (opens in a new tab)">PDF <span aria-hidden="true">↗</span></a>
+                      <a class="portfolio-save" href="../assets/menu/portfolio.pdf" download="Lynn-Fu-Portfolio.pdf" aria-label="Download PDF (9 MB)" title="Download PDF (9 MB)">
+                        Download
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+                        </svg>
+                      </a>
+                    </span>
+                  </div>
+
+                  <section class="chef-history" aria-labelledby="experience-heading">
+                    <div class="course-heading"><h2 id="experience-heading">Experience</h2></div>
+                    <details>
+                      <summary>
+                        <span class="chef-place">Planet Institute</span>
+                        <span class="chef-date">Aug 2026</span>
+                        <span class="chef-role">Creative Design Intern · Beijing</span>
+                        <span class="expand" aria-hidden="true"></span>
+                      </summary>
+                      <p>For a documentary on restoring the Yangtze River, I drew diagrams showing how wastewater moves through a filter. I also designed the icons and chapter transitions. The film received over two million views on Bilibili.</p>
+                    </details>
+                    <details>
+                      <summary>
+                        <span class="chef-place">Parker White</span>
+                        <span class="chef-date">Jun–Sep 2025</span>
+                        <span class="chef-role">Digital Design Intern · San Diego</span>
+                        <span class="expand" aria-hidden="true"></span>
+                      </summary>
+                      <p>I drew icons for client websites and animated them in After Effects. For the studio’s own videos, I worked behind the camera and edited the footage.</p>
+                    </details>
+                    <details>
+                      <summary>
+                        <span class="chef-place">National Art Museum of China</span>
+                        <span class="chef-date">Jul 2025</span>
+                        <span class="chef-role">Exhibition Design Assistant · Beijing</span>
+                        <span class="expand" aria-hidden="true"></span>
+                      </summary>
+                      <p>I helped lay out an online exhibition of bamboo carvings, working on how the pieces and their stories would unfold on screen.</p>
+                    </details>
+                  </section>
+
+                  <section class="chef-history" aria-labelledby="education-heading">
+                    <div class="course-heading"><h2 id="education-heading">Education</h2></div>
+                    <ul>
+                      <li>
+                        <span class="chef-place">Boston University</span>
+                        <span class="chef-date">2026–2028</span>
+                        <span class="chef-role">MFA in Graphic Design · Expected 2028</span>
+                      </li>
+                      <li>
+                        <span class="chef-place">NewSchool of Architecture &amp; Design</span>
+                        <span class="chef-date">2024–2026</span>
+                        <span class="chef-role">BS in Graphic Design &amp; Interactive Media · Summa cum laude</span>
+                        <span class="chef-honor">2026 Outstanding Design Award</span>
+                      </li>
+                      <li>
+                        <span class="chef-place">Beijing University of Technology</span>
+                        <span class="chef-date">2022–2024</span>
+                        <span class="chef-role">BFA in Visual Communication Design</span>
+                      </li>
+                    </ul>
+                  </section>
+                  <a href="../menu/" data-route="menu"><span aria-hidden="true">← </span>Back to the menu</a>
+                </section>
+
+                <section id="menu" aria-label="Menu">
+                  <div class="menu-cover">
+                    <div class="menu-mast">
+                      <h1 aria-label="Menu">
+                        <svg viewBox="0 0 518 124" preserveAspectRatio="none" aria-hidden="true" fill="currentColor">
+                          <path d="M0 123V1H61L68 52L75 1H136V123H91V61L80 123H56L45 61V123Z"/>
+                          <path d="M146 1H254V36H196V45H250V78H196V88H254V123H146Z"/>
+                          <path d="M264 123V1H318L340 57V1H385V123H331L309 67V123Z"/>
+                          <path d="M395 1H447V81Q447 88 456 88Q465 88 465 81V1H518V76Q518 124 456 124Q395 124 395 76Z"/>
+                        </svg>
+                      </h1>
+                      <span class="portfolio-actions">
+                        <span class="portfolio-prompt">Want that to go?</span>
+                        <a class="portfolio-to-go" href="https://lynn07007.github.io/" target="_blank" rel="noopener noreferrer" aria-label="PDF (opens in a new tab)">PDF <span aria-hidden="true">↗</span></a>
+                        <a class="portfolio-save" href="../assets/menu/portfolio.pdf" download="Lynn-Fu-Portfolio.pdf" aria-label="Download PDF (9 MB)" title="Download PDF (9 MB)">
+                          Download
+                          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+                          </svg>
+                        </a>
+                      </span>
+                    </div>
+                    <div class="course-filters" role="group" aria-label="Filter projects" hidden>
+                      <button type="button" data-filter="all" aria-controls="courses" aria-pressed="true"><span>Full menu</span><span class="qty">09</span></button>
+                      <button type="button" data-filter="interactive" aria-controls="courses" aria-pressed="false"><span>Interactive</span><span class="qty">04</span></button>
+                      <button type="button" data-filter="editorial" aria-controls="courses" aria-pressed="false"><span>Editorial</span><span class="qty">02</span></button>
+                      <button type="button" data-filter="motion" aria-controls="courses" aria-pressed="false"><span>Posters &amp; Motion</span><span class="qty">03</span></button>
+                    </div>
+                  </div>
+                  <div id="courses">
+                    <section class="course" data-course="interactive" aria-labelledby="title-interactive">
+                      <div class="course-heading"><h2 id="title-interactive">Interactive</h2></div>
+                      <details name="work">
+                        <summary><span class="number">01</span><a class="project-title">Emotional Typeface</a><span class="dots" aria-hidden="true"></span><span class="type">Interactive Typography</span><span class="expand" aria-hidden="true"></span></summary>
+                        <figure class="research">
+                          <a class="preview-photo" href="../emotional-typeface/" data-route="emotional-typeface" aria-label="View Emotional Typeface" tabindex="-1"><img src="../assets/projects/emotional-typeface.jpg" alt="An interactive keyboard glowing on a tablet in front of a projection." width="1129" height="810" loading="lazy"></a>
+                          <figcaption>
+                            <h3><a href="../emotional-typeface/" data-route="emotional-typeface">Emotional Typeface &amp; Typewriter Blending System</a></h3>
+                            <p>My digital typewriter reads facial expressions as you type. The letters shift shape with your mood.</p>
+                            <a href="https://chentian-lynn.github.io/emotional_typeface/" target="_blank" rel="noopener noreferrer">Try the typewriter</a>
+                          </figcaption>
+                        </figure>
+                      </details>
+                      <details name="work">
+                        <summary><span class="number">02</span><a class="project-title">Kaomoji Dictionary</a><span class="dots" aria-hidden="true"></span><span class="type">Interaction Design</span><span class="expand" aria-hidden="true"></span></summary>
+                        <figure class="research">
+                          <a class="preview-photo" href="../kaomoji-dictionary/" data-route="kaomoji-dictionary" aria-label="View Kaomoji Dictionary" tabindex="-1"><img src="../assets/projects/kaomoji.jpg" alt="A colorful kaomoji dictionary card on a laptop." width="1129" height="810" loading="lazy"></a>
+                          <figcaption>
+                            <h3><a href="../kaomoji-dictionary/" data-route="kaomoji-dictionary">Kaomoji Digital Dictionary Cards</a></h3>
+                            <p>Where do the eyes in a kaomoji come from? Each card traces the writing systems behind a face and the feeling it conveys.</p>
+                            <a href="https://chentian-lynn.github.io/kaomoji_card/" target="_blank" rel="noopener noreferrer">Explore the cards</a>
+                          </figcaption>
+                        </figure>
+                      </details>
+                      <details name="work">
+                        <summary><span class="number">03</span><a class="project-title">NaviCare</a><span class="dots" aria-hidden="true"></span><span class="type">UX/UI Design</span><span class="expand" aria-hidden="true"></span></summary>
+                        <figure class="research">
+                          <a class="preview-photo" href="../navicare/" data-route="navicare" aria-label="View NaviCare" tabindex="-1"><img src="../assets/projects/navicare.jpg" alt="NaviCare appointment, doctor and record screens." width="1129" height="810" loading="lazy"></a>
+                          <figcaption>
+                            <h3><a href="../navicare/" data-route="navicare">NaviCare — Hospital Navigation App</a></h3>
+                            <p>I compared how patients navigate hospitals in China and the U.S. and designed an app for booking appointments, finding the right room and accessing records.</p>
+                          </figcaption>
+                        </figure>
+                      </details>
+                      <details name="work">
+                        <summary><span class="number">04</span><a class="project-title">Turn the Year</a><span class="dots" aria-hidden="true"></span><span class="type">Interactive Website</span><span class="expand" aria-hidden="true"></span></summary>
+                        <figure class="research">
+                          <a class="preview-photo" href="../turn-the-year/" data-route="turn-the-year" aria-label="View Turn the Year" tabindex="-1"><img src="../assets/projects/turn-the-year.webp" alt="Twelve colored blinds in front of a yawning sun at 23:59." width="1120" height="788" loading="lazy"></a>
+                          <figcaption>
+                            <h3><a href="../turn-the-year/" data-route="turn-the-year">Turn the Year — New Year’s Eve</a></h3>
+                            <p>It’s one minute to midnight and the sun can barely stay awake. Pull the chain to turn through twelve months of memories.</p>
+                            <a href="../2027/" target="_blank" rel="noopener noreferrer">Try it yourself</a>
+                          </figcaption>
+                        </figure>
+                      </details>
+                    </section>
+                    <section class="course" data-course="editorial" aria-labelledby="title-editorial">
+                      <div class="course-heading"><h2 id="title-editorial">Editorial</h2></div>
+                      <details name="work">
+                        <summary><span class="number">05</span><a class="project-title">Emoticonized</a><span class="dots" aria-hidden="true"></span><span class="type">Book Design</span><span class="expand" aria-hidden="true"></span></summary>
+                        <figure class="research">
+                          <a class="preview-photo" href="../emoticonized/" data-route="emoticonized" aria-label="View Emoticonized" tabindex="-1"><img src="../assets/projects/emoticonized.jpg" alt="Three yellow and black copies of Emoticonized on a shelf." width="1129" height="810" loading="lazy"></a>
+                          <figcaption>
+                            <h3><a href="../emoticonized/" data-route="emoticonized">Emoticonized</a></h3>
+                            <p>This book follows a feeling from an exaggerated expression in manga to an emoji on a screen, then asks what happens when an algorithm tries to read it.</p>
+                            <a href="https://chentian-lynn.github.io/project1_video/" target="_blank" rel="noopener noreferrer">Watch the book video</a>
+                          </figcaption>
+                        </figure>
+                      </details>
+                      <details name="work">
+                        <summary><span class="number">06</span><a class="project-title">The Other Side</a><span class="dots" aria-hidden="true"></span><span class="type">Visual Research &amp; Zine</span><span class="expand" aria-hidden="true"></span></summary>
+                        <figure class="research">
+                          <a class="preview-photo" href="../the-other-side/" data-route="the-other-side" aria-label="View The Other Side" tabindex="-1"><img src="../assets/projects/other-side.jpg" alt="Folded museum zines and open spreads with photographs of artifacts." width="1129" height="810" loading="lazy"></a>
+                          <figcaption>
+                            <h3><a href="../the-other-side/" data-route="the-other-side">The Other Side — An Archive of Incomplete Seeing</a></h3>
+                            <p>At Beijing’s Capital Museum, I kept looking past the front of each object. This zine collects the backs, edges, interiors and supports that usually go unseen.</p>
+                          </figcaption>
+                        </figure>
+                      </details>
+                    </section>
+                    <section class="course" data-course="motion" aria-labelledby="title-motion">
+                      <div class="course-heading"><h2 id="title-motion">Posters &amp; Motion</h2></div>
+                      <details name="work">
+                        <summary><span class="number">07</span><a class="project-title">Anatomy of a Murder</a><span class="dots" aria-hidden="true"></span><span class="type">Posters &amp; Motion</span><span class="expand" aria-hidden="true"></span></summary>
+                        <figure class="research">
+                          <a class="preview-photo" href="../anatomy-of-a-murder/" data-route="anatomy-of-a-murder" aria-label="View Anatomy of a Murder" tabindex="-1"><img src="../assets/process/anatomy-film.jpg" alt="A magnifying glass over the title of Anatomy of a Murder." width="1600" height="900" loading="lazy" decoding="async"></a>
+                          <figcaption>
+                            <h3><a href="../anatomy-of-a-murder/" data-route="anatomy-of-a-murder">Anatomy of a Murder — Poster Series &amp; Motion Graphics</a></h3>
+                            <p>I remixed the figure, lettering and colors of Saul Bass’s 1959 film poster in 50 compositions, then explored how timing changes the way we read an image.</p>
+                            <a href="../anatomy-of-a-murder/" data-route="anatomy-of-a-murder">Watch the film</a>
+                          </figcaption>
+                        </figure>
+                      </details>
+                      <details name="work">
+                        <summary><span class="number">08</span><a class="project-title">XG World Tour</a><span class="dots" aria-hidden="true"></span><span class="type">Event Graphics</span><span class="expand" aria-hidden="true"></span></summary>
+                        <figure class="research">
+                          <a class="preview-photo" href="../xg/" data-route="xg" aria-label="View XG World Tour" tabindex="-1"><img src="../assets/process/xg-cover.webp" alt="XG World Tour, The Core concert poster and matching VIP pass." width="2160" height="1228" loading="lazy" decoding="async"></a>
+                          <figcaption>
+                            <h3><a href="../xg/" data-route="xg">XG World Tour — The Core</a></h3>
+                            <p>A concert poster, a five-frame animation and a VIP pass for XG’s Newark show.</p>
+                          </figcaption>
+                        </figure>
+                      </details>
+                      <details name="work">
+                        <summary><span class="number">09</span><a class="project-title">Min</a><span class="dots" aria-hidden="true"></span><span class="type">Poster &amp; Interaction</span><span class="expand" aria-hidden="true"></span></summary>
+                        <figure class="research">
+                          <a class="preview-photo" href="../min/" data-route="min" aria-label="View Min" tabindex="-1"><img src="../assets/process/min-print.webp" alt="An Nhiên, Min’s full poster with language bars, a pink flower, blue figures, a map and six photographs." width="1737" height="2458" loading="lazy" decoding="async"></a>
+                          <figcaption>
+                            <h3><a href="../min/" data-route="min">Min — An Nhiên</a></h3>
+                            <p>A portrait of my friend Min, first on paper and then as a space you can walk through.</p>
+                            <a href="https://newart.city/show/lynn00-space-1" target="_blank" rel="noopener noreferrer">Enter New Art City</a>
+                          </figcaption>
+                        </figure>
+                      </details>
+                    </section>
+                  </div>
+                </section>
+
+                <article class="project" id="emotional-typeface" aria-labelledby="emotional-typeface-title">
+                  <div class="project-lead">
+                    <img class="project-photo" src="../assets/process/type-cover.jpg" alt="An interactive keyboard glowing on a tablet in front of a projection." width="2009" height="1433" loading="lazy" decoding="async">
+                    <div class="project-intro">
+                      <div class="project-meta">
+                        <div class="project-kind">Interactive Typography</div>
+                        <span class="project-date"><time datetime="2025-12">Dec 2025</time> – <time datetime="2026-01">Jan 2026</time></span>
+                      </div>
+                      <h1 id="emotional-typeface-title" tabindex="-1">Emotional Typeface</h1>
+                      <p>What happens to a letter when the person typing it smiles? I built a typewriter that reads facial expressions and changes the shape of each letter as you type.</p>
+                      <div class="project-actions">
+                        <a class="project-demo" href="https://chentian-lynn.github.io/emotional_typeface/" target="_blank" rel="noopener noreferrer">Try the typewriter</a>
+                        <a class="project-demo" href="https://youtu.be/W5R6W_lxr08" target="_blank" rel="noopener noreferrer">Watch the demo</a>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="project-story">
+                    <section class="chapter">
+                      <div class="chapter-copy">
+                        <h2>Drawing a feeling</h2>
+                        <p>I drew the same letters over and over on tracing paper. Anger gave the strokes sharp, broken edges. For sadness, I let them melt. Six alphabets grew out of those sketches.</p>
+                      </div>
+                      <div class="plates">
+                        <img src="../assets/process/type-sketch.jpg" alt="Letterforms drawn in black ink on overlapping sheets of tracing paper." width="765" height="760" style="--ratio: 1.0066" loading="lazy" decoding="async">
+                        <img src="../assets/process/type-specimen.jpg" alt="Six alphabets for disgust, happiness, fear, surprise, sadness and anger." width="1171" height="776" style="--ratio: 1.5090" loading="lazy" decoding="async">
+                      </div>
+                    </section>
+                    <section class="chapter">
+                      <div class="chapter-copy">
+                        <h2>Between expressions</h2>
+                        <p>A face can register several emotions at once. I used the proportions from the camera to blend the outlines of different alphabets. A single A can sit somewhere between a smile and a frown.</p>
+                      </div>
+                      <div class="plates">
+                        <img src="../assets/process/type-system.jpg" alt="Diagram showing how expression values blend six versions of the letter A." width="1583" height="1042" style="--ratio: 1.5192" loading="lazy" decoding="async">
+                        <img src="../assets/process/type-screen.jpg" alt="The typewriter running on a tablet connected to a second display." width="1163" height="762" style="--ratio: 1.5262" loading="lazy" decoding="async">
+                      </div>
+                    </section>
+                    <section class="chapter">
+                      <div class="chapter-copy">
+                        <h2>Typing in the room</h2>
+                        <p>I tested the typewriter with different people and lighting conditions. A projection lets the room watch the letters change alongside the person typing.</p>
+                      </div>
+                      <div class="plates">
+                        <img src="../assets/process/type-input.jpg" alt="The live camera feed and a word typed on the illustrated keyboard." width="1166" height="654" style="--ratio: 1.7829" loading="lazy" decoding="async">
+                        <img src="../assets/process/type-projection.jpg" alt="The word HAPPY projected across the wall during a demonstration." width="1129" height="654" style="--ratio: 1.7263" loading="lazy" decoding="async">
+                      </div>
+                    </section>
+                    <footer class="project-end">
+                      <a href="../menu/" data-route="menu">← Back to menu</a>
+                      <button type="button" class="to-top">Back to top ↑</button>
+                    </footer>
+                  </div>
+                </article>
+
+                <article class="project" id="kaomoji-dictionary" aria-labelledby="kaomoji-dictionary-title">
+                  <div class="project-lead">
+                    <img class="project-photo" src="../assets/process/kaomoji-cover.jpg" alt="A colorful kaomoji dictionary card on a laptop." width="2013" height="1433" loading="lazy" decoding="async">
+                    <div class="project-intro">
+                      <div class="project-meta">
+                        <div class="project-kind">Interaction Design</div>
+                        <span class="project-date"><time datetime="2025-12">Dec 2025</time></span>
+                      </div>
+                      <h1 id="kaomoji-dictionary-title" tabindex="-1">Kaomoji Dictionary</h1>
+                      <p>A face made of punctuation can borrow its eyes from one language and its mouth from another. I made a deck of interactive cards to trace those characters back to the writing systems they came from.</p>
+                      <div class="project-actions">
+                        <a class="project-demo" href="https://chentian-lynn.github.io/kaomoji_card/" target="_blank" rel="noopener noreferrer">Explore the cards</a>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="project-story">
+                    <section class="chapter">
+                      <div class="chapter-copy">
+                        <h2>An entry you can turn over</h2>
+                        <p>I looked at kaomoji, manga expressions and the tarot cards I knew. A dictionary gave me a grid for the information. A deck gave me a way to hide part of it until someone turned a card over.</p>
+                      </div>
+                      <div class="plates">
+                        <img src="../assets/process/kaomoji-border.jpg" alt="Ink studies of five ornamental card borders." width="366" height="323" style="--ratio: 1.1331" loading="lazy" decoding="async">
+                        <img src="../assets/process/kaomoji-layers.jpg" alt="Exploded view of the illustrated background, cards, silhouettes and frame." width="1174" height="1010" style="--ratio: 1.1624" loading="lazy" decoding="async">
+                      </div>
+                    </section>
+                    <section class="chapter">
+                      <div class="chapter-copy">
+                        <h2>Reading a face</h2>
+                        <p>Each card pairs a face with the origins of its characters, the feeling it conveys and an example of when to use it. I drew a family of borders so that even the outlines would have different personalities.</p>
+                      </div>
+                      <div class="plates">
+                        <img src="../assets/process/kaomoji-card.jpg" alt="A card explaining the sideways glance and underscore in a displeased face." width="782" height="1041" style="--ratio: 0.7512" loading="lazy" decoding="async">
+                        <img src="../assets/process/kaomoji-set.jpg" alt="A selection of colorful cards and their decorative edges." width="641" height="783" style="--ratio: 0.8186" loading="lazy" decoding="async">
+                      </div>
+                    </section>
+                    <section class="chapter">
+                      <div class="chapter-copy">
+                        <h2>Browsing the deck</h2>
+                        <p>Pick a face, flip it over and follow the next card. The library offers another way in, showing the faces together so you can compare them at a glance.</p>
+                      </div>
+                      <div class="plates">
+                        <img src="../assets/process/kaomoji-screen.jpg" alt="A dictionary entry for a disapproving face surrounded by the illustrated interface." width="1559" height="1023" style="--ratio: 1.5239" loading="lazy" decoding="async">
+                      </div>
+                    </section>
+                    <footer class="project-end">
+                      <a href="../menu/" data-route="menu">← Back to menu</a>
+                      <button type="button" class="to-top">Back to top ↑</button>
+                    </footer>
+                  </div>
+                </article>
+
+                <article class="project" id="navicare" aria-labelledby="navicare-title">
+                  <div class="project-lead">
+                    <img class="project-photo" src="../assets/process/navicare-cover.jpg" alt="NaviCare appointment, doctor and record screens." width="2013" height="1433" loading="lazy" decoding="async">
+                    <div class="project-intro">
+                      <div class="project-meta">
+                        <div class="project-kind">UX/UI Design</div>
+                      </div>
+                      <h1 id="navicare-title" tabindex="-1">NaviCare</h1>
+                      <p>A hospital visit starts well before the waiting room. I designed NaviCare around the steps of booking a visit, finding the right room and keeping track of prescriptions across two different hospital systems.</p>
+                    </div>
+                  </div>
+                  <div class="project-story">
+                    <section class="chapter">
+                      <div class="chapter-copy">
+                        <h2>Two routes through a hospital</h2>
+                        <p>After comparing hospital visits in China and the US, I developed three personas. I mapped two journeys in detail, following a first-time patient to an appointment and a driver from the parking lot through payment.</p>
+                      </div>
+                      <div class="plates">
+                        <img src="../assets/process/navicare-personas.jpg" alt="Three patient profiles alongside a diagram of their overlapping needs." width="765" height="497" style="--ratio: 1.5392" loading="lazy" decoding="async">
+                        <img src="../assets/process/navicare-paper.jpg" alt="Hand-drawn paper screens laid out for a usability test." width="766" height="497" style="--ratio: 1.5412" loading="lazy" decoding="async">
+                      </div>
+                    </section>
+                    <section class="chapter">
+                      <div class="chapter-copy">
+                        <h2>Testing the route on paper</h2>
+                        <p>I asked people to work through common hospital tasks using paper screens. Their feedback drew my attention to where a route was unclear, which instructions came first and how much contrast the controls needed.</p>
+                      </div>
+                      <div class="plates">
+                        <img src="../assets/process/navicare-flow.jpg" alt="NaviCare screens for booking, choosing a doctor and navigating inside a hospital." width="1975" height="957" style="--ratio: 2.0637" loading="lazy" decoding="async">
+                      </div>
+                    </section>
+                    <section class="chapter">
+                      <div class="chapter-copy">
+                        <h2>From the website to the ward</h2>
+                        <p>I put the upcoming appointment and a map within reach on the home screen. The landing page introduces those same tools before a patient ever arrives at the hospital.</p>
+                      </div>
+                      <div class="plates">
+                        <img src="../assets/process/navicare-screens.jpg" alt="Close-up of the appointment, payment and doctor selection interfaces." width="1561" height="1026" style="--ratio: 1.5214" loading="lazy" decoding="async">
+                        <img src="../assets/process/navicare-phone.jpg" alt="A hand holding a phone with the NaviCare home screen." width="765" height="1026" style="--ratio: 0.7456" loading="lazy" decoding="async">
+                      </div>
+                      <div class="plates">
+                        <img src="../assets/process/navicare-web.jpg" alt="Two views of the NaviCare landing page extending from desktop displays." width="1161" height="938" style="--ratio: 1.2377" loading="lazy" decoding="async">
+                      </div>
+                    </section>
+                    <footer class="project-end">
+                      <a href="../menu/" data-route="menu">← Back to menu</a>
+                      <button type="button" class="to-top">Back to top ↑</button>
+                    </footer>
+                  </div>
+                </article>
+
+                <article class="project" id="turn-the-year" aria-labelledby="turn-the-year-title">
+                  <div class="project-lead">
+                    <img class="project-photo" src="../assets/process/year-cover.webp" alt="A sleepy sun peeks through twelve paper blinds at 23:59 on New Year’s Eve." width="1920" height="1350" loading="lazy" decoding="async">
+                    <div class="project-intro">
+                      <div class="project-meta">
+                        <div class="project-kind">Interactive Website</div>
+                        <span class="project-date"><time datetime="2026-12">Dec 2026</time> – <time datetime="2027-01">Jan 2027</time></span>
+                      </div>
+                      <h1 id="turn-the-year-title" tabindex="-1">Turn the Year</h1>
+                      <p>I wanted the last minute of 2026 to last a little longer. I made a window with twelve paper blinds, one for each month. You decide how long to linger before the clock strikes twelve.</p>
+                      <div class="project-actions">
+                        <a class="project-demo" href="../2027/" target="_blank" rel="noopener noreferrer">Try it yourself</a>
+                        <a class="project-demo" href="../2027/#midnight" target="_blank" rel="noopener noreferrer">Skip to midnight</a>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="project-story">
+                    <section class="chapter">
+                      <div class="chapter-copy">
+                        <h2>A year in one window</h2>
+                        <p>Pull the beaded chain and January turns to face you. Pull again and February takes its place. I also made it possible to pinch the air and slide a month aside with your hand.</p>
+                      </div>
+                      <div class="plates">
+                        <img src="../assets/process/year-january.webp" alt="The January blind opens to show a California coast, a yellow flower and a parrot." width="1920" height="1350" style="--ratio: 1.4222" loading="lazy" decoding="async">
+                      </div>
+                    </section>
+                    <section class="chapter">
+                      <div class="chapter-copy">
+                        <h2>What color was January?</h2>
+                        <p>Each blind picks up colors from the photos you put inside it. In this collage, I cut out a parrot and traced the same flower three ways. Close the blind and the coast, petals and feathers turn into a strip of color.</p>
+                      </div>
+                      <div class="plates">
+                        <img src="../assets/process/year-studio.webp" alt="The collage editor with a cutout parrot, a coastal photograph and flowers in outline, silhouette and full color." width="2160" height="1350" style="--ratio: 1.6" loading="lazy" decoding="async">
+                      </div>
+                    </section>
+                    <section class="chapter">
+                      <div class="chapter-copy">
+                        <h2>One minute past midnight</h2>
+                        <p>The sun stays up just long enough for the fireworks. By 00:01, it’s pulled a hill up to its chin. Close the blinds, leave a wish for 2027 and take home a color card made from your year.</p>
+                      </div>
+                      <div class="plates">
+                        <img src="../assets/process/year-midnight.webp" alt="The sun throws its arms up as fireworks burst over the hills at midnight." width="2160" height="1350" style="--ratio: 1.6" loading="lazy" decoding="async">
+                        <img src="../assets/process/year-sleep.webp" alt="At 00:01 the sun sleeps under a hill in a dark blue sky." width="2160" height="1350" style="--ratio: 1.6" loading="lazy" decoding="async">
+                      </div>
+                    </section>
+                    <footer class="project-end">
+                      <a href="../menu/" data-route="menu">← Back to menu</a>
+                      <button type="button" class="to-top">Back to top ↑</button>
+                    </footer>
+                  </div>
+                </article>
+
+                <article class="project" id="emoticonized" aria-labelledby="emoticonized-title">
+                  <div class="project-lead">
+                    <img class="project-photo" src="../assets/process/book-cover.jpg" alt="Three yellow and black copies of Emoticonized on a shelf." width="2013" height="1433" loading="lazy" decoding="async">
+                    <div class="project-intro">
+                      <div class="project-meta">
+                        <div class="project-kind">Book Design</div>
+                        <span class="project-date"><time datetime="2025-12">Dec 2025</time></span>
+                      </div>
+                      <h1 id="emoticonized-title" tabindex="-1">Emoticonized</h1>
+                      <p>How does a feeling become a symbol we can send? This hand-bound book follows the journey from the exaggerated expressions of manga to emoji, digital reactions and the algorithms that try to predict them.</p>
+                      <div class="project-actions">
+                        <a class="project-demo" href="https://chentian-lynn.github.io/project1_video/" target="_blank" rel="noopener noreferrer">Watch the book video</a>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="project-story">
+                    <section class="chapter">
+                      <div class="chapter-copy">
+                        <h2>A witch and a tired ghost</h2>
+                        <p>Between chapters, a little witch and a tired ghost act out joy, anger, sadness and surprise. I drew their reactions in rough sketches, cleaned up the lines and added two-tone shadows.</p>
+                      </div>
+                      <div class="plates">
+                        <img src="../assets/process/book-sketch.jpg" alt="Rough pencil sketches for the comic interludes." width="766" height="328" style="--ratio: 2.3354" loading="lazy" decoding="async">
+                        <img src="../assets/process/book-comic.jpg" alt="A finished yellow and black comic spread." width="367" height="327" style="--ratio: 1.1223" loading="lazy" decoding="async">
+                      </div>
+                    </section>
+                    <section class="chapter">
+                      <div class="chapter-copy">
+                        <h2>Breaking the grid</h2>
+                        <p>The two columns borrow the vertical rhythm of manga and light novels. When an expression gets too big for its panel, I let the drawing cross a column or spill into the margin.</p>
+                      </div>
+                      <div class="plates">
+                        <img src="../assets/process/book-spread.jpg" alt="An open black-and-white spread displayed on a table." width="1561" height="1029" style="--ratio: 1.5170" loading="lazy" decoding="async">
+                      </div>
+                      <div class="plates">
+                        <img src="../assets/process/book-flatplan.jpg" alt="The full sequence of book spreads with yellow comic interludes between sections." width="2363" height="1114" style="--ratio: 2.1212" loading="lazy" decoding="async">
+                      </div>
+                    </section>
+                    <section class="chapter">
+                      <div class="chapter-copy">
+                        <h2>Making the spine open flat</h2>
+                        <p>I stitched the book by hand with yellow thread and brushed glue along the spine. The binding opens flat so a drawing can run across the fold without losing part of the scene.</p>
+                      </div>
+                      <div class="plates">
+                        <img src="../assets/process/book-hand.jpg" alt="A reader holding a yellow comic interlude open." width="764" height="497" style="--ratio: 1.5372" loading="lazy" decoding="async">
+                        <img src="../assets/process/book-binding.jpg" alt="Exposed stitching and the unfinished edges of the bound book." width="367" height="323" style="--ratio: 1.1362" loading="lazy" decoding="async">
+                      </div>
+                    </section>
+                    <footer class="project-end">
+                      <a href="../menu/" data-route="menu">← Back to menu</a>
+                      <button type="button" class="to-top">Back to top ↑</button>
+                    </footer>
+                  </div>
+                </article>
+
+                <article class="project" id="the-other-side" aria-labelledby="the-other-side-title">
+                  <div class="project-lead">
+                    <img class="project-photo" src="../assets/process/archive-cover.jpg" alt="Folded museum zines and open spreads with photographs of artifacts." width="2013" height="1433" loading="lazy" decoding="async">
+                    <div class="project-intro">
+                      <div class="project-meta">
+                        <div class="project-kind">Visual Research &amp; Zine</div>
+                        <span class="project-date"><time datetime="2026-07">Jul 2026</time></span>
+                      </div>
+                      <h1 id="the-other-side-title" tabindex="-1">The Other Side</h1>
+                      <p>At the Capital Museum in Beijing, I kept looking for the parts of objects that were hardest to see. What did the back look like? What was inside? Even the supports holding an object upright became part of the story.</p>
+                    </div>
+                  </div>
+                  <div class="project-story">
+                    <section class="chapter">
+                      <div class="chapter-copy">
+                        <h2>Looking past the label</h2>
+                        <p>A small sculpture reminded me of a robot. A gold ornament looked like an electric fan. I started to notice how often I filled in the gaps in what I could see with things I already knew.</p>
+                      </div>
+                    </section>
+                    <section class="chapter">
+                      <div class="chapter-copy">
+                        <h2>An archive of partial views</h2>
+                        <p>I collected the objects in a visual index. Seen side by side, a handle, an opening or a silhouette can make two otherwise distant objects feel related.</p>
+                      </div>
+                      <div class="plates">
+                        <img src="../assets/process/archive-catalogue.jpg" alt="A photographic index of museum objects arranged in rows." width="1559" height="1047" style="--ratio: 1.4890" loading="lazy" decoding="async">
+                      </div>
+                    </section>
+                    <section class="chapter">
+                      <div class="chapter-copy">
+                        <h2>Turning the page</h2>
+                        <p>The folded pages give each object another side. A reader can open the zine, move between fragments and compare an object with its place in the larger archive.</p>
+                      </div>
+                      <div class="plates">
+                        <img src="../assets/process/archive-zine.jpg" alt="The unfolded publication, smaller zines and index arranged together." width="1559" height="1026" style="--ratio: 1.5195" loading="lazy" decoding="async">
+                        <img src="../assets/process/archive-detail.jpg" alt="Detail of the bilingual cover, grid and printed index." width="764" height="1026" style="--ratio: 0.7446" loading="lazy" decoding="async">
+                      </div>
+                    </section>
+                    <footer class="project-end">
+                      <a href="../menu/" data-route="menu">← Back to menu</a>
+                      <button type="button" class="to-top">Back to top ↑</button>
+                    </footer>
+                  </div>
+                </article>
+
+                <article class="project" id="anatomy-of-a-murder" aria-labelledby="anatomy-of-a-murder-title">
+                  <div class="project-lead">
+                    <video id="anatomy-film" class="project-photo" width="1920" height="1080" controls playsinline preload="none" poster="../assets/process/anatomy-film.jpg" src="../assets/process/anatomy-film.mp4" aria-label="Anatomy of a Murder motion graphic">
+                      <a href="../assets/process/anatomy-film.mp4">Open the film</a>
+                    </video>
+                    <div class="project-intro">
+                      <div class="project-meta">
+                        <div class="project-kind">Posters &amp; Motion</div>
+                        <span class="project-date"><time datetime="2026-10">Oct 2026</time></span>
+                      </div>
+                      <h1 id="anatomy-of-a-murder-title" tabindex="-1">Anatomy of a Murder</h1>
+                      <p>I made fifty variations on Saul Bass’s 1959 poster for Anatomy of a Murder. I kept the fragmented figure, the lettering and a palette of orange, cream and black. How far could I move those pieces before the poster felt like a different film?</p>
+                      <div class="project-actions">
+                        <button type="button" id="film-toggle" aria-controls="anatomy-film">Play film</button>
+                        <a class="project-demo" href="../assets/process/anatomy-posters.pdf" target="_blank" rel="noopener noreferrer">All 50 posters (PDF)</a>
+                        <a class="project-demo" id="film-fallback" href="https://youtu.be/kYNaU3gWUlA" target="_blank" rel="noopener noreferrer" hidden>Watch on YouTube</a>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="project-story">
+                    <section class="chapter">
+                      <div class="chapter-copy">
+                        <h2>Taking the figure apart</h2>
+                        <p>I rearranged the limbs around the title, put the letters back inside the body and turned a single arm into a radiating shape. Each change gives the eye a different place to start.</p>
+                      </div>
+                      <div class="plates">
+                        <img src="../assets/process/poster-04.png" alt="A figure split into pieces beside the title." width="972" height="1476" style="--ratio: 0.6585" loading="lazy" decoding="async">
+                        <img src="../assets/process/poster-15.png" alt="A standing figure with the title set inside the body." width="972" height="1476" style="--ratio: 0.6585" loading="lazy" decoding="async">
+                        <img src="../assets/process/poster-38.png" alt="Arms radiating from the centre of an orange poster." width="972" height="1476" style="--ratio: 0.6585" loading="lazy" decoding="async">
+                      </div>
+                    </section>
+                    <section class="chapter">
+                      <div class="chapter-copy">
+                        <h2>Interrupting a pattern</h2>
+                        <p>Once a shape repeats across the page, the smallest exception stands out. I used a change in colour, an empty space or a single reversed shape to interrupt each pattern.</p>
+                      </div>
+                      <div class="plates">
+                        <img src="../assets/process/poster-27.png" alt="A single red figure in a crowd of black silhouettes." width="972" height="1476" style="--ratio: 0.6585" loading="lazy" decoding="async">
+                        <img src="../assets/process/poster-31.png" alt="A repeating pattern of heads and hand-drawn titles." width="972" height="1476" style="--ratio: 0.6585" loading="lazy" decoding="async">
+                        <img src="../assets/process/poster-33.png" alt="A grid of knife blades interrupted by a red blade and the title." width="972" height="1476" style="--ratio: 0.6585" loading="lazy" decoding="async">
+                      </div>
+                      <div class="plates">
+                        <img src="../assets/process/anatomy-cover.jpg" alt="All 50 poster variations in orange, black and cream." width="1951" height="940" loading="lazy" decoding="async">
+                      </div>
+                    </section>
+                    <section class="chapter">
+                      <div class="chapter-copy">
+                        <h2>From print to motion</h2>
+                        <p>On paper, the viewer chooses where to look first. In the motion piece I could bring the fragments on screen one at a time and decide how long to wait before revealing the title.</p>
+                      </div>
+                      <div class="plates">
+                        <img src="../assets/process/anatomy-timeline.jpg" alt="A frame of the animation above its layers and timeline in After Effects." width="2013" height="1433" style="--ratio: 1.4047" loading="lazy" decoding="async">
+                      </div>
+                    </section>
+                    <footer class="project-end">
+                      <a href="../menu/" data-route="menu">← Back to menu</a>
+                      <button type="button" class="to-top">Back to top ↑</button>
+                    </footer>
+                  </div>
+                </article>
+
+                <article class="project" id="xg" aria-labelledby="xg-title">
+                  <div class="project-lead">
+                    <img class="project-photo" src="../assets/process/xg-cover.webp" alt="XG World Tour, The Core concert poster and matching VIP pass." width="2160" height="1228" loading="lazy" decoding="async">
+                    <div class="project-intro">
+                      <div class="project-meta">
+                        <div class="project-kind">Event Graphics</div>
+                        <span class="project-date"><time datetime="2026-10">Oct 2026</time></span>
+                      </div>
+                      <h1 id="xg-title" tabindex="-1">XG World Tour</h1>
+                      <p>How much can change on a concert poster before you lose track of the date? For XG’s The Core tour, I kept the title and date in place and let the information between them move.</p>
+                      <div class="project-actions">
+                        <button type="button" id="show-motion" aria-controls="xg-motion">View motion poster ↓</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="project-story">
+                    <section class="chapter">
+                      <div class="chapter-copy">
+                        <h2>Three ways to announce a show</h2>
+                        <p>I tried a group portrait, a ticket filled with tiny illustrations and a version built entirely from type. In the third poster, the date stretches all the way across the bottom.</p>
+                      </div>
+                      <div class="plates">
+                        <img src="../assets/process/xg-study-1.webp" alt="First concept with seven performers framed in pink and violet." width="1000" height="1418" style="--ratio: 0.7052" loading="lazy" decoding="async">
+                        <img src="../assets/process/xg-study-2.webp" alt="Blue and yellow ticket design with a tiny flying saucer." width="999" height="1418" style="--ratio: 0.7045" loading="lazy" decoding="async">
+                        <img src="../assets/process/xg-print.webp" alt="Final poster with a lime border, blue blocks and an oversized date." width="1525" height="2161" style="--ratio: 0.7057" loading="lazy" decoding="async">
+                      </div>
+                    </section>
+                    <section class="chapter">
+                      <div class="chapter-copy">
+                        <h2>From type to blocks</h2>
+                        <p>I set the concert details in black and white, then filled in the spaces behind them. The blocks gave me places to put everything from door times to the venue’s bag policy.</p>
+                      </div>
+                      <div class="plates">
+                        <img src="../assets/process/xg-type-1.webp" alt="A black type study on white with a large headline and date." width="899" height="900" style="--ratio: 0.9989" loading="lazy" decoding="async">
+                        <img src="../assets/process/xg-type-2.webp" alt="Black blocks added behind the lines of type." width="900" height="900" style="--ratio: 1.0000" loading="lazy" decoding="async">
+                        <img src="../assets/process/xg-type-3.webp" alt="The same grid in brown, pale blue and lime." width="899" height="900" style="--ratio: 0.9989" loading="lazy" decoding="async">
+                      </div>
+                    </section>
+                    <section class="chapter">
+                      <div class="chapter-copy">
+                        <h2>One poster, five frames</h2>
+                        <p>The middle of the poster changes from show information to VIP check-in and soundcheck details. On the pass, I kept the same stepped shapes and left most of the words behind.</p>
+                      </div>
+                      <div class="motion-pair">
+                        <div class="plates">
+                          <img id="xg-motion" data-animation="../assets/process/xg-motion.gif" src="../assets/process/xg-print.webp" alt="XG World Tour poster showing the venue and concert date." width="1525" height="2161" style="--ratio: 0.7057" loading="lazy" decoding="async">
+                          <img src="../assets/process/xg-vip.webp" alt="Blue VIP pass with the XG logo, the title The Core and the date 2026.11.14." width="944" height="1535" style="--ratio: 0.6150" loading="lazy" decoding="async">
+                        </div>
+                        <button type="button" id="motion-toggle" aria-controls="xg-motion">Play animation</button>
+                      </div>
+                    </section>
+                    <footer class="project-end">
+                      <a href="../menu/" data-route="menu">← Back to menu</a>
+                      <button type="button" class="to-top">Back to top ↑</button>
+                    </footer>
+                  </div>
+                </article>
+
+                <article class="project" id="min" aria-labelledby="min-title">
+                  <div class="project-lead">
+                    <img class="project-photo" src="../assets/process/min-print.webp" alt="An Nhiên, Min’s full poster with language bars, a pink flower, blue figures, a map and six photographs." width="1737" height="2458" loading="lazy" decoding="async">
+                    <div class="project-intro">
+                      <div class="project-meta">
+                        <div class="project-kind">Poster &amp; Interaction</div>
+                        <span class="project-date"><time datetime="2026-09">Sep 2026</time></span>
+                      </div>
+                      <h1 id="min-title" tabindex="-1">Min</h1>
+                      <p>I made a portrait of my friend Min out of the languages she speaks and the little things she does in a day. I called it An Nhiên. The poster became a room you can walk through in New Art City.</p>
+                      <div class="project-actions">
+                        <a class="project-demo" href="https://newart.city/show/lynn00-space-1" target="_blank" rel="noopener noreferrer">Enter New Art City</a>
+                        <a class="project-demo" href="../assets/process/min-print.webp" target="_blank" rel="noopener noreferrer">View full poster</a>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="project-story">
+                    <section class="chapter">
+                      <div class="chapter-copy">
+                        <h2>Five languages</h2>
+                        <p>Across the top, each language gets a share of the page. Vietnamese takes up 60% and English 37%. Japanese, Korean and Chinese each fit into a tiny 1% box.</p>
+                      </div>
+                    </section>
+                    <section class="chapter">
+                      <div class="chapter-copy">
+                        <h2>A day in small pieces</h2>
+                        <p>A dotted line takes you from a bike ride to a book and a lunch break. Below it, tiny blue figures move among the flowers. I used a thin red line to connect the map to snapshots of Min’s day.</p>
+                      </div>
+                      <div class="plates">
+                        <img src="../assets/process/min-flower.webp" alt="Blue figures stand among pink stems and strips of handwritten text." width="1300" height="1458" style="--ratio: 0.8916" loading="lazy" decoding="async">
+                        <img src="../assets/process/min-photos.webp" alt="A red line threads through six photographs printed in pink and grey." width="1240" height="1130" style="--ratio: 1.0973" loading="lazy" decoding="async">
+                      </div>
+                    </section>
+                    <section class="chapter">
+                      <div class="chapter-copy">
+                        <h2>Inside the poster</h2>
+                        <p>In New Art City, the language bars hang overhead. You can walk up to a workout, turn toward a homework session and look down to find the map under your feet.</p>
+                      </div>
+                      <a class="plates space-link" href="https://newart.city/show/lynn00-space-1" target="_blank" rel="noopener noreferrer" aria-label="Explore Min’s interactive portrait in New Art City">
+                        <img src="../assets/process/min-new-art-city.png" alt="Pink virtual gallery with floating language bars, daily activities and a map on the floor." width="2748" height="1364" style="--ratio: 2.0147" loading="lazy" decoding="async">
+                      </a>
+                    </section>
+                    <footer class="project-end">
+                      <a href="../menu/" data-route="menu">← Back to menu</a>
+                      <button type="button" class="to-top">Back to top ↑</button>
+                    </footer>
+                  </div>
+                </article>
+              </div>
+            </div>
+            <canvas class="fire" aria-hidden="true"></canvas>
+          </div>
+        </div>
+        <div class="clouds" aria-hidden="true">
+          <svg class="top-cloud" viewBox="0 0 900 745">
+            <image href="../assets/home/clouds.png" width="2360" height="1640"/>
+          </svg>
+          <svg class="top-cloud" viewBox="1406 0 900 745">
+            <image href="../assets/home/clouds.png" width="2360" height="1640"/>
+          </svg>
+          <svg class="bottom-cloud" viewBox="0 1300 650 330">
+            <image href="../assets/home/clouds.png" width="2360" height="1640"/>
+          </svg>
+          <svg class="bottom-cloud" viewBox="1656 1300 650 330">
+            <image href="../assets/home/clouds.png" width="2360" height="1640"/>
+          </svg>
+        </div>
+        <!-- Center the original painting, including the blue halo, inside its transparent canvas. -->
+        <svg class="signature" viewBox="114 96 1008 222" role="img" aria-label="Made by Lynn">
+          <image href="../assets/home/signature-glow.png" width="1200" height="365"/>
+        </svg>
+      </div>
+    </div>
+  </main>
+  <canvas class="scent-trail" width="0" height="0" aria-hidden="true" hidden></canvas>
+  <div class="custom-cursor" aria-hidden="true" hidden>
+    <img class="cursor-hand" src="../assets/cursors/hand.png" alt="">
+    <img class="cursor-spatula" src="../assets/cursors/spatula.png" alt="">
+    <img class="cursor-open" src="../assets/cursors/glove-open.png" alt="">
+    <img class="cursor-grab" src="../assets/cursors/glove-grab.png" alt="">
+  </div>
+</body>
+</html>

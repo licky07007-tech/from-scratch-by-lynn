@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fcf6ec">
+  <meta name="description" content="Turn twelve blinds, one for each month of 2026. A little paper theatre for New Year’s Eve.">
+  <title>Turn the Year · 2026–2027</title>
+  <link rel="icon" href="sun.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="year.js"></script>
+</head>
+<body>
+  <main id="theatre" aria-labelledby="title">
+    <header>
+      <h1 id="title">Turn the Year</h1>
+      <time id="clock" datetime="2026-12-31T23:59">23:59</time>
+      <span id="year">2026</span>
+    </header>
+    <section id="stage" aria-label="Twelve months of 2026">
+      <svg id="window" viewBox="0 0 812 355" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="charcoal" width="240" height="240" patternUnits="userSpaceOnUse">
+            <rect width="240" height="240" fill="#514d4b"/>
+            <image id="ink" width="240" height="240"/>
+          </pattern>
+          <clipPath id="inside"><rect id="opening" x="15" y="20" width="782" height="322" rx="1"/></clipPath>
+          <!-- The two cursors share the same paper hand and fingertip poses. -->
+          <g id="palm-open" class="paper-hand">
+            <path d="M16 42C15 37 11 36 8 30L3 21C1 17 5 15 8 18L14 24L9 10C8 6 13 4 15 8L20 20L19 5C19 1 25 1 25 5L26 19L29 7C30 3 35 4 35 8L32 21L37 13C40 9 44 12 42 16L39 26C38 32 35 37 35 42Q26 45 16 42Z"/>
+            <path d="M14 24Q21 23 24 30M18 38Q24 40 32 38"/>
+          </g>
+          <g id="palm-held" class="paper-hand">
+            <path fill-rule="evenodd" d="M16 42C15 37 10 36 8 29L5 19Q4 15 8 12Q9 8 15 6L21 5Q26 4 29 10L32 16Q37 15 38 21Q43 22 41 28L38 35Q35 39 35 42Q26 45 16 42Z M13 16Q15 13 20 13L22 19L20 23Q15 24 13 16Z"/>
+            <path d="M8 12Q12 11 13 16M22 19L22 16C22 10 30 10 30 16L29 23C28 28 22 26 21 23M32 16Q30 16 29 23C28 29 35 31 37 25L38 21M37 25C35 31 39 32 40 31M18 38Q24 40 32 38"/>
+            <path d="M4 5L6 8M1 12L3 12M10 2L11 4" stroke="#2165d5" fill="none"/>
+          </g>
+        </defs>
+        <defs id="month-inks"></defs>
+        <g clip-path="url(#inside)">
+          <rect id="sky" x="12" y="16" width="790" height="340" fill="url(#charcoal)"/>
+          <g id="bursts" aria-hidden="true"></g>
+          <g id="sun" aria-hidden="true">
+            <g id="body">
+              <path class="paper" d="M-139 1C-140-73-82-139-2-140C74-141 139-80 139-2C141 70 83 139 2 139C-80 140-139 77-139 1Z"/>
+              <g id="rays" class="light-line">
+                <path d="M-164-17l-31-6M-124-117l-24-24M-66-155l-11-24M-1-165l1-27M79-148l16-24M122-113l21-17M165-17l30-7"/>
+              </g>
+              <g id="arms" class="line">
+                <g id="left-arm">
+                  <path stroke="var(--paper)" stroke-width="6" d="M-114-22l-43-54"/>
+                  <path stroke-width="2.6" d="M-114-22l-43-54"/>
+                  <circle class="paper" cx="-157" cy="-76" r="10.5"/>
+                </g>
+                <g id="right-arm">
+                  <path stroke="var(--paper)" stroke-width="6" d="M102-21l47-58"/>
+                  <path stroke-width="2.6" d="M102-21l47-58"/>
+                  <circle class="paper" cx="149" cy="-79" r="10"/>
+                </g>
+              </g>
+              <g class="face line">
+                <path id="brows"/>
+                <g id="eyes">
+                  <path id="eye-lines"/>
+                  <path id="creases"/>
+                </g>
+                <path id="nose"/>
+                <path id="mouth"/>
+                <path id="cheeks" d="M-31 8c-4-4 9-8 10-4s-8 6-10 4M20 4c1-5 12-3 11 0s-11 4-11 0"/>
+              </g>
+            </g>
+          </g>
+          <g id="snores" class="light-line" aria-hidden="true">
+            <path d="M0 0l9-1-9 11 8-1"/><path d="M14-15l9-1-9 11 9-1"/><path d="M29-34l11-1-11 13 11-1"/>
+          </g>
+          <g id="hills" aria-hidden="true">
+            <path class="paper" d="M8 300 Q53 291 107 290C169 287 168 273 238 284S303 307 364 288Q408 274 459 285T573 279Q647 251 806 291L805 590H8Z"/>
+            <path class="paper" d="M74 292l-8-14 11 6 3-10 4 10 10-7-5 14M648 268l-7-15 10 7 4-11 4 11 8-7-4 16"/>
+          </g>
+          <rect id="dusk" width="812" height="100%" fill="#101930" pointer-events="none"/>
+          <g id="leaves" class="line"></g>
+          <g id="memory" aria-hidden="true" stroke="none"></g>
+        </g>
+        <g id="frame" class="line" aria-hidden="true"></g>
+        <g id="loops" class="line" aria-hidden="true"></g>
+        <g id="pull" class="line" aria-hidden="true"></g>
+      </svg>
+      <div id="hit-area"></div>
+      <div id="greeting" aria-hidden="true" hidden>
+        <span>Happy New Year!</span>
+        <span>Okay, back to sleep.</span>
+      </div>
+      <button type="button" id="chain" aria-label="Pull for the next month" title="Pull for the next month"></button>
+      <button type="button" id="wake" hidden aria-label="Wake the sun for a second"></button>
+    </section>
+    <nav id="controls" aria-label="Year controls">
+      <div id="hand-layer" aria-hidden="true" hidden>
+        <div id="hand-map">
+          <div class="hand-field">
+            <canvas id="hand-trail" width="0" height="0"></canvas>
+            <div id="hand-marker" hidden>
+              <svg viewBox="0 0 48 48"><use id="hand-miniature" href="#palm-open"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="hand-data">
+          <span id="hand-pose">No hand</span>
+          <span>X <span id="hand-x">—</span></span>
+          <span>Y <span id="hand-y">—</span></span>
+        </div>
+      </div>
+      <button id="edit" type="button" aria-label="Add a memory" data-tip="Add a memory" aria-haspopup="dialog">
+        <svg viewBox="0 0 54 48" class="line" aria-hidden="true"><path d="M13 24Q13 34 14 35Q28 36 41 35L41 24M27 27L27 10M20 17L27 10L34 17"/></svg>
+      </button>
+      <button id="turn" type="button" aria-label="Turn the next month" data-tip="Turn a month">
+        <svg viewBox="0 0 54 48" class="line" aria-hidden="true">
+          <path class="gesture" d="M20 12Q35-1 50 13L47 7M50 13l-7-1"/>
+          <path class="paper" d="M8 39C4 34 6 27 11 24C16 21 20 18 25 15C30 13 31 17 28 19L22 23L39 20C45 19 45 24 40 25L30 27L42 25C47 25 46 29 42 30L30 32L39 31C45 31 44 35 39 36L28 38L36 37C40 37 39 41 35 42C23 45 12 45 8 39Z"/>
+        </svg>
+        <span id="close-hint">Pull the chain to close</span>
+      </button>
+      <button id="write" type="button" aria-haspopup="dialog" hidden>Write a wish</button>
+      <button id="palette-button" type="button" aria-haspopup="dialog" aria-label="Save 2026 in Color" data-tip="Download or copy">
+        <svg viewBox="0 0 42 40" class="line" aria-hidden="true">
+          <g transform="rotate(62 10 31)">
+            <rect x="5" y="4" width="10" height="32" rx="2" class="paper"/>
+            <path d="M6 6H14V15H6Z" fill="#efb485" stroke="none"/>
+          </g>
+          <g transform="rotate(30 10 31)">
+            <rect x="5" y="4" width="10" height="32" rx="2" class="paper"/>
+            <path d="M6 6H14V15H6Z" fill="#f2abba" stroke="none"/>
+          </g>
+          <path d="M5 33Q5 36 8 36H13Q15 36 15 33V6Q15 4 13 4H7Q5 4 5 6Z" class="paper"/>
+          <path d="M6 5H14V14H6Z" fill="#a8cced" stroke="none"/>
+          <path d="M5 14H15M5 23H15"/>
+          <circle cx="10" cy="31" r="1.3" stroke="none" fill="currentColor"/>
+        </svg>
+        <span>2026 in Color</span>
+      </button>
+      <button id="play" type="button" aria-label="Play the year" data-tip="Play the year">
+        <svg viewBox="0 0 54 48" class="line" aria-hidden="true">
+          <path class="start" d="M17 13Q17 9 20 11L37 21Q41 23 38 25L20 36Q17 38 17 34Z"/>
+          <path class="pause" d="M21 11L21 35M33 11L33 35"/>
+          <path class="replay" d="M17 16a13 13 0 1 1 -2 15M17 8v9l9-1"/>
+        </svg>
+      </button>
+      <button id="wave" type="button" aria-label="Pinch to turn" aria-haspopup="dialog" data-tip="Pinch to turn">
+        <svg viewBox="0 0 40 32" class="line" aria-hidden="true">
+          <path d="M38 10C30 9 25 3 19 5L9 9C5 11 7 15 10 14L20 11Q24 11 24 15Q23 20 18 18L10 15C6 14 5 18 8 20L18 26Q23 29 30 26L38 27M24 16Q29 14 29 19L27 23M29 19Q34 17 32 23M4 8L2 6M3 15H.5M4 22L2 24"/>
+        </svg>
+        <span id="wave-copy">Pinch</span>
+      </button>
+    </nav>
+    <p id="save-status" role="status" aria-atomic="true"></p>
+    <span id="camera-status" class="sr" role="status"></span>
+    <p id="announce" class="sr" role="status"></p>
+  </main>
+  <div id="hand-cursor" aria-hidden="true" hidden>
+    <svg viewBox="0 0 80 80">
+      <g id="hand-direction" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <circle r="31" stroke="#fff9f0" stroke-width="4" opacity=".85"/>
+        <circle r="31" stroke="#2679ff" opacity=".48"/>
+        <circle id="hand-progress" r="31" transform="rotate(-90)" pathLength="100" stroke="#2679ff" stroke-width="2.8" stroke-dasharray="100"/>
+        <g id="hand-arrow">
+          <defs><path id="turn-arrow" d="M36 0H49M43 -6L49 0L43 6"/></defs>
+          <use href="#turn-arrow" stroke="#fff9f0" stroke-width="5"/>
+          <use href="#turn-arrow" stroke="#2165d5" stroke-width="2.5"/>
+        </g>
+      </g>
+      <use id="hand-icon" href="#palm-open" x="16" y="16"/>
+    </svg>
+  </div>
+  <dialog id="wave-guide" aria-labelledby="wave-title" aria-describedby="wave-help wave-directions wave-return wave-privacy">
+    <div class="dialog-head">
+      <h2 id="wave-title">Pinch to turn</h2>
+      <button id="wave-cancel" aria-label="Close" type="button">×</button>
+    </div>
+    <div class="wave-demo" aria-hidden="true">
+      <svg class="line" viewBox="0 0 330 65">
+        <defs>
+          <path id="pinched-hand" d="M88 25C71 23 61 9 48 13L28 21C21 24 24 31 30 30L48 24C59 22 61 43 46 38L29 31C22 29 19 37 26 40L46 51Q55 57 72 53L87 55M56 34C62 29 69 32 65 41L62 46M66 38C72 34 76 39 72 46M73 42Q82 39 79 47"/>
+        </defs>
+        <use href="#pinched-hand"/>
+        <path class="wave-blue" d="M16 22L12 17M13 31L7 30M16 40L11 44"/>
+        <use href="#pinched-hand" x="112" y="4"/>
+        <path class="wave-blue" d="M189 12Q166 5 138 12L146 4M138 12L149 17M127 33a9 9 0 0 1 12-8"/>
+        <path d="M312 25C295 23 286 9 272 10L254 12C246 13 246 22 254 22L272 21C285 21 287 39 273 41L255 43C247 44 248 53 255 53L275 55Q285 56 296 53L311 55M280 34C286 29 293 32 289 41L286 46M290 38C296 34 300 39 296 46M297 42Q306 39 303 47"/>
+        <path class="wave-blue" d="M239 19L234 14M235 31H228M239 43L234 48"/>
+      </svg>
+      <span>Pinch</span><span>Slide</span><span>Release</span>
+    </div>
+    <p id="wave-help">Start with your thumb and index finger apart. Pinch them together and slide about a palm’s width. Let go when the blue ring around the hand fills.</p>
+    <p id="wave-directions"><span>← Next month</span><span>Previous month →</span></p>
+    <p id="wave-return">Keep your fingers apart on the way back. To cancel a turn, slide back before letting go.</p>
+    <p id="wave-privacy">Video stays on this device and is never recorded.</p>
+    <p id="wave-error" role="alert" hidden></p>
+    <div class="dialog-actions">
+      <button id="wave-try" type="button">Try a breeze</button>
+      <button id="wave-start" type="button">Use camera</button>
+    </div>
+  </dialog>
+  <dialog id="editor" aria-labelledby="edit-label">
+    <form id="memory-form">
+      <div id="photo-step">
+        <div class="dialog-head"><h2 id="edit-label">Your 2026</h2><button type="button" id="close" aria-label="Close">×</button></div>
+        <div id="choices" role="group" aria-label="Select month"></div>
+        <div id="photo-editor">
+          <label for="note" id="month-name">January</label>
+          <button id="choose-photo" type="button">Add photos</button>
+          <div id="photo-strip" hidden>
+            <svg id="proof" role="img" aria-label="Photo preview"></svg>
+            <ol id="photo-order" aria-label="Photo order"></ol>
+          </div>
+        </div>
+        <input type="file" id="photo" accept="image/jpeg,image/png,image/webp,image/avif,image/heic" multiple hidden>
+        <input type="text" id="note" placeholder="A few words about this month…" maxlength="48" autocomplete="off">
+        <input type="text" id="location" aria-label="Location" placeholder="Location (optional)" maxlength="32" autocomplete="off">
+        <p id="privacy">Your photos and layout stay in this browser.</p>
+        <div class="dialog-actions">
+          <button id="clear" type="button" hidden>Remove memory</button>
+          <button id="quick-save" type="button" hidden>Save setup</button>
+          <button id="save" type="submit">Save setup</button>
+        </div>
+      </div>
+      <section id="studio" aria-label="Collage editor" hidden>
+        <div class="studio-head">
+          <button type="button" id="photos-back">← Photos</button>
+          <h2 id="studio-month"></h2>
+          <button type="submit" id="finish">Save setup</button>
+        </div>
+        <div class="workbench">
+          <div class="worktop">
+            <div class="desk-tools">
+              <div class="inline-tools" role="group" aria-label="Layout" id="layouts">
+                <button type="button" data-layout="strip"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2.5h16v15H2zM2 7.4h16M2 12.4h16"/></svg>Strip</button>
+                <button type="button" data-layout="grid"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h16v16H2zM10 2v16M2 10h16"/></svg>Grid</button>
+                <button type="button" data-layout="free"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M9 9l8-2 2 9-8 2zM8 12l-6.5-1.7L4 1.5l10 2.7-.5 2"/></svg>Free</button>
+              </div>
+              <div class="inline-tools" id="history">
+                <button type="button" id="undo" aria-label="Undo" title="Undo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3L2 8l5 5M2 8h10c7 0 7 9 0 9H9"/></svg></button>
+                <button type="button" id="redo" aria-label="Redo" title="Redo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3l5 5-5 5M18 8H8c-7 0-7 9 0 9h3"/></svg></button>
+              </div>
+            </div>
+            <div id="mat">
+              <svg id="board" tabindex="0" role="group" aria-label="Arrange photos" aria-describedby="arrange-hint"></svg>
+              <svg id="trace" tabindex="0" aria-label="Draw a cut line around the subject" hidden></svg>
+            </div>
+            <p id="arrange-hint" role="status"></p>
+          </div>
+          <div id="inspector">
+            <div id="piece-tools">
+              <div class="tool-line"><strong>Photos</strong><span id="piece-count"></span></div>
+              <div id="thumbnails" role="group" aria-label="Choose a photo"></div>
+              <div class="tool-line"><strong>Treatment</strong><button type="button" id="edit-edge"><svg viewBox="0 0 24 20" aria-hidden="true"><circle cx="5" cy="5" r="3.5"/><circle cx="5" cy="15" r="3.5"/><path d="M8 7L21 17M8 13L21 3"/></svg>Trace</button></div>
+              <div class="inline-tools" id="treatments" role="group" aria-label="Photo treatment">
+                <button type="button" data-mode="photo"><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M3 4L31 3.5V26H3Z M3 21L11 13L19 20L24 15L31 21"/><circle cx="22" cy="10" r="2.6" fill="currentColor"/></svg>Photo</button>
+                <button type="button" data-mode="cutout"><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M17 12C8 2 0 13 6 22Q10 30 17 26Q23 30 28 22C34 10 24 4 17 12Z" fill="currentColor"/><path d="M17 12Q18 4 12 2M18 8Q19 1 26 3Q24 8 18 8" fill="currentColor"/><path d="M9 16L9 16.5M9.4 19l1 2" stroke="var(--paper)"/></svg>Cutout</button>
+                <button type="button" data-mode="outline"><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M17 12C8 2 0 13 6 22Q10 30 17 26Q23 30 28 22C34 10 24 4 17 12ZM17 12Q18 4 12 2M18 8Q19 1 26 3Q24 8 18 8"/></svg>Outline</button>
+                <button type="button" data-mode="fill"><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M17 12C8 2 0 13 6 22Q10 30 17 26Q23 30 28 22C34 10 24 4 17 12ZM17 12Q18 4 12 2M18 8Q19 1 26 3Q24 8 18 8" fill="currentColor" style="color:var(--paint)"/></svg>Fill</button>
+              </div>
+              <div id="colors" role="group" aria-label="Ink color" hidden><input type="color" id="custom-color" aria-label="Custom color" title="Custom color"></div>
+              <div id="free-tools">
+                <label for="piece-size">Size <output id="size-value" for="piece-size"></output></label>
+                <input type="range" min="15" max="300" id="piece-size" value="100">
+                <label for="piece-angle">Rotation <output id="angle-value" for="piece-angle"></output></label>
+                <input type="range" min="-180" max="180" id="piece-angle" value="0">
+                <div class="inline-tools" id="layers">
+                  <button type="button" id="lower" title="Send backward"><svg viewBox="0 0 22 20" aria-hidden="true"><path d="M2 2h11v10H2z" fill="currentColor"/><path d="M8 8h11v10H8z" fill="var(--paper)"/></svg>Back</button>
+                  <button type="button" id="raise" title="Bring forward"><svg viewBox="0 0 22 20" aria-hidden="true"><path d="M8 8h11v10H8z"/><path d="M2 2h11v10H2z" fill="currentColor"/></svg>Front</button>
+                  <button type="button" id="copy-piece">Duplicate</button>
+                </div>
+              </div>
+              <button type="button" id="go-free">Arrange freely ↗</button>
+            </div>
+            <div id="trace-tools" hidden>
+              <h3>Cut a shape</h3>
+              <p id="trace-help">Choose a shape or draw around the part you want to keep.</p>
+              <div id="trace-shapes" role="group" aria-label="Cut shapes">
+                <button type="button" id="auto-edge" aria-pressed="false">
+                  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26 18 12l3 3L7 29zM15 15l3 3M24 2q0 6 6 6-6 0-6 6 0-6-6-6 6 0 6-6ZM9 4v8m-4-4h8m12 12v7m-3.5-3.5h7"/></svg>Auto cut
+                </button>
+              </div>
+              <div class="dialog-actions"><button type="button" id="cancel-edge">Cancel</button><button type="button" id="apply-edge">Use shape</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div id="error" hidden>
+        <span id="error-message" role="alert"></span>
+        <button id="temporary" type="button" hidden>Use until reload</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="palette-dialog" aria-labelledby="palette-heading">
+    <div class="dialog-head">
+      <h2 id="palette-heading">Save your palette</h2>
+      <button type="button" id="palette-close" aria-label="Close palette" autofocus>×</button>
+    </div>
+    <img id="palette-image" alt="2026 in Color. Twelve hanging swatches from January to December." hidden>
+    <p id="palette-status" role="status"></p>
+    <div class="dialog-actions" id="palette-actions" hidden>
+      <button id="palette-copy" type="button">
+        <svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16H4Q2 16 2 14L2.3 4Q2 2 4 2H14Q16 2 16 4V6M10 8H20Q22 8 22 10L21.7 20Q22 22 20 22H10Q8 22 8 20V10Q8 8 10 8Z"/></svg>
+        <span id="palette-copy-label" aria-live="polite">Copy image</span>
+      </button>
+      <a id="palette-download" download="2026-in-color.png">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15L3 20Q3 21 5 21L19 21Q21 21 21 20L21 15M12 3V16M6 10L12 16L18 10"/></svg>
+        Download PNG
+      </a>
+    </div>
+  </dialog>
+  <dialog id="wish-editor" aria-labelledby="wish-title">
+    <form id="wish-form">
+      <div class="dialog-head">
+        <h2 id="wish-title">Write a wish</h2>
+        <button type="button" id="wish-cancel" aria-label="Cancel">×</button>
+      </div>
+      <input type="text" aria-label="First line" maxlength="32" autocomplete="off" autofocus>
+      <input type="text" aria-label="Second line" maxlength="32" autocomplete="off">
+      <p id="wish-privacy"></p>
+      <div class="dialog-actions">
+        <button type="button" id="wish-default">Use original</button>
+        <button type="submit" id="wish-save">Show wish</button>
+      </div>
+    </form>
+  </dialog>
+  <noscript>Turn on JavaScript to turn the blinds.</noscript>
+</body>
+</html>

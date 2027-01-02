@@ -14,6 +14,12 @@ const siteRoute = (() => {
       node.setAttribute(attr, new URL(node.getAttribute(attr), document.baseURI).href);
     }
   }
+  // Standalone experiences open outside the portfolio router.
+  for (const link of document.querySelectorAll('a[href^="."]:not([data-route])')) {
+    const url = new URL(link.getAttribute('href'), document.baseURI);
+    if (localFile && url.pathname.endsWith('/')) url.pathname += 'index.html';
+    link.href = url.href;
+  }
   for (const link of document.querySelectorAll('a[data-route]')) {
     link.href = pathFor(link.dataset.route);
   }
